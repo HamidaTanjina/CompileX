@@ -1,0 +1,25 @@
+﻿node_modules/
+.env
+.env.*
+!.env.example
+
+backup*/
+*.backup*
+*.log
+npm-debug.log*
+
+compiler-test-report.json
+advanced-test-report.json
+
+*.exe
+*.class
+*.o
+*.out
+
+.DS_Store
+Thumbs.db
+coverage/
+
+# Backup files
+*.bak
+*.bak-*

@@ -1,0 +1,1201 @@
+/* ==========================================
+   COMPILEX - REFERENCE SCREENSHOT DESIGN
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0c0828;
+    --panel: rgba(31, 21, 79, 0.91);
+    --panel-strong: rgba(39, 27, 91, 0.96);
+    --panel-inner: rgba(13, 13, 43, 0.94);
+
+    --purple: #8d35ff;
+    --purple-light: #bd70ff;
+    --pink: #f044ff;
+    --blue: #39baff;
+
+    --text: #ffffff;
+    --muted: #c9c3e7;
+    --green: #36ed83;
+    --red: #ff6e91;
+
+    --border: rgba(155, 112, 255, 0.40);
+    --glow: rgba(145, 48, 255, 0.40);
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    min-height: 520px;
+    overflow: hidden;
+
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background-color: var(--bg-dark);
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(10, 5, 37, 0.30),
+            rgba(26, 8, 67, 0.22)
+        ),
+        url("images/nebula-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* ==========================================
+   TOP NAVIGATION
+========================================== */
+
+.topbar {
+    height: 68px;
+    width: 100%;
+    padding: 0 14px 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(17, 12, 54, 0.88);
+    border-bottom: 1px solid rgba(143, 91, 255, 0.48);
+
+    box-shadow:
+        0 4px 25px rgba(0, 0, 0, 0.25),
+        0 0 25px rgba(113, 40, 255, 0.12);
+
+    position: relative;
+    z-index: 10;
+}
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 12px;
+}
+
+.logo {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        140deg,
+        #b95cff,
+        #7419ec
+    );
+
+    color: white;
+    font-size: 25px;
+    font-weight: 850;
+
+    box-shadow:
+        0 0 15px rgba(168, 63, 255, 0.55),
+        0 0 28px rgba(137, 39, 255, 0.28);
+}
+
+.brand-name {
+    color: white;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    white-space: nowrap;
+}
+
+.brand-name span {
+    color: #a63aff;
+}
+
+.brand-divider {
+    height: 29px;
+    width: 1px;
+    margin: 0 10px;
+
+    background: rgba(202, 183, 255, 0.35);
+}
+
+.tagline {
+    color: #eee9ff;
+    font-size: 13px;
+    letter-spacing: 0.15px;
+    white-space: nowrap;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ==========================================
+   LANGUAGE SELECTOR
+========================================== */
+
+#language {
+    width: 86px;
+    height: 40px;
+    padding: 0 13px;
+
+    border: 1px solid rgba(177, 132, 255, 0.36);
+    border-radius: 11px;
+
+    background: rgba(72, 44, 143, 0.48);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 650;
+
+    outline: none;
+    cursor: pointer;
+
+    box-shadow: inset 0 0 12px rgba(155, 90, 255, 0.07);
+}
+
+#language option {
+    background: #24154e;
+    color: white;
+}
+
+#language:focus {
+    border-color: #c084ff;
+    box-shadow: 0 0 12px rgba(160, 75, 255, 0.35);
+}
+
+/* ==========================================
+   RUN BUTTON
+========================================== */
+
+.run-btn {
+    height: 40px;
+    min-width: 125px;
+    padding: 0 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border: 1px solid rgba(224, 178, 255, 0.35);
+    border-radius: 11px;
+
+    background: linear-gradient(
+        115deg,
+        #a42bff,
+        #8c24ff 55%,
+        #b12dff
+    );
+
+    color: white;
+    font-size: 13px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 16px rgba(148, 35, 255, 0.48),
+        0 0 20px rgba(165, 51, 255, 0.24);
+
+    transition: 0.2s ease;
+}
+
+.run-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.run-btn:hover {
+    transform: translateY(-1px);
+
+    background: linear-gradient(
+        115deg,
+        #b94aff,
+        #972dff,
+        #c043ff
+    );
+
+    box-shadow:
+        0 5px 23px rgba(170, 50, 255, 0.65),
+        0 0 26px rgba(181, 57, 255, 0.32);
+}
+
+.run-btn:active {
+    transform: translateY(0);
+}
+
+.run-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================
+   MAIN WORKSPACE
+========================================== */
+
+.workspace {
+    width: 100%;
+    height: calc(100vh - 68px);
+    min-height: 0;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 375px;
+
+    gap: 14px;
+    padding: 14px;
+}
+
+/* ==========================================
+   LEFT COLUMN
+========================================== */
+
+.left-column {
+    min-width: 0;
+    min-height: 0;
+
+    display: grid;
+    grid-template-rows: 1.65fr 1fr;
+    gap: 14px;
+}
+
+/* ==========================================
+   EDITOR CARD
+========================================== */
+
+.editor-card {
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(155, 106, 255, 0.55);
+    border-radius: 13px;
+
+    background: rgba(27, 19, 76, 0.92);
+
+    box-shadow:
+        0 0 17px rgba(124, 48, 255, 0.20),
+        inset 0 0 16px rgba(128, 68, 255, 0.04);
+}
+
+/* ==========================================
+   EDITOR TOOLBAR
+========================================== */
+
+.editor-toolbar,
+.output-toolbar {
+    height: 42px;
+    min-height: 42px;
+    padding: 0 10px 0 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(66, 45, 143, 0.52);
+    border-bottom: 1px solid rgba(164, 123, 255, 0.25);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.section-title svg {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+
+    color: #e4d5ff;
+}
+
+.editor-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ==========================================
+   TOOLBAR BUTTONS
+========================================== */
+
+.toolbar-btn {
+    height: 34px;
+    min-width: 75px;
+    padding: 0 11px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    border: 1px solid rgba(181, 145, 255, 0.30);
+    border-radius: 9px;
+
+    background: rgba(48, 35, 112, 0.70);
+    color: white;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.toolbar-btn svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.toolbar-btn:hover {
+    background: rgba(117, 69, 206, 0.65);
+    border-color: rgba(205, 170, 255, 0.65);
+
+    box-shadow: 0 0 12px rgba(149, 80, 255, 0.22);
+}
+
+.toolbar-btn:active {
+    transform: scale(0.97);
+}
+
+/* ==========================================
+   MONACO EDITOR
+========================================== */
+
+#editor {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    background: #0e102d;
+}
+
+/* ==========================================
+   PROGRAM INPUT (STDIN)
+========================================== */
+
+.stdin-panel {
+    flex-shrink: 0;
+    padding: 10px 15px 12px;
+    border-top: 1px solid #342b4a;
+    background: #171326;
+}
+
+.stdin-panel label {
+    display: block;
+    margin-bottom: 7px;
+    color: #d8d0ec;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#customInput {
+    display: block;
+    width: 100%;
+    min-height: 76px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    resize: vertical;
+    border: 1px solid #403657;
+    border-radius: 7px;
+    outline: none;
+    background: #100d1c;
+    color: #f7f3ff;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#customInput:focus {
+    border-color: #8b5cf6;
+}
+
+#customInput::placeholder {
+    color: #8f86a8;
+}
+
+.stdin-panel small {
+    display: block;
+    margin-top: 6px;
+    color: #a99fbd;
+    font-size: 11px;
+}
+
+/* ==========================================
+   OUTPUT CARD
+========================================== */
+
+.output-card {
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(155, 106, 255, 0.55);
+    border-radius: 13px;
+
+    background: rgba(27, 19, 76, 0.94);
+
+    box-shadow:
+        0 0 17px rgba(124, 48, 255, 0.20),
+        inset 0 0 16px rgba(128, 68, 255, 0.04);
+}
+
+.output-toolbar {
+    height: 40px;
+    min-height: 40px;
+}
+
+.output-content {
+    flex: 1;
+    min-height: 0;
+
+    padding: 11px 15px;
+    overflow: auto;
+
+    background: rgba(12, 13, 39, 0.96);
+
+    color: #f7f3ff;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.output-placeholder {
+    color: #aaa2c9;
+    font-size: 13px;
+}
+
+.output-content .output-success {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--green);
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.output-content .output-label {
+    display: block;
+    margin-top: 6px;
+
+    color: #c54dff;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.output-content .output-program {
+    display: block;
+    margin-top: 1px;
+
+    color: #f7f3ff;
+    font-size: 19px;
+}
+
+.output-content .output-error {
+    color: var(--red);
+    font-weight: 650;
+}
+
+/* ==========================================
+   COMPILATION PHASE SIDEBAR
+========================================== */
+
+.phase-sidebar {
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(157, 110, 255, 0.56);
+    border-radius: 14px;
+
+    background: rgba(36, 25, 91, 0.94);
+
+    box-shadow:
+        0 0 20px rgba(121, 48, 255, 0.23),
+        inset 0 0 18px rgba(153, 97, 255, 0.04);
+}
+
+/* ==========================================
+   SIDEBAR HEADER
+========================================== */
+
+.sidebar-heading {
+    min-height: 54px;
+    padding: 9px 15px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: rgba(57, 39, 130, 0.65);
+    border-bottom: 1px solid rgba(177, 139, 255, 0.20);
+}
+
+.sidebar-heading-icon {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: #a6c8ff;
+
+    filter: drop-shadow(0 0 8px rgba(95, 153, 255, 0.50));
+}
+
+.sidebar-heading-icon svg {
+    width: 34px;
+    height: 34px;
+}
+
+.sidebar-heading h2 {
+    color: white;
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.sidebar-heading p {
+    margin-top: 2px;
+
+    color: #e0d8fa;
+    font-size: 11px;
+}
+
+/* ==========================================
+   PHASE LIST
+========================================== */
+
+.phase-list {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(177, 130, 255, 0.55) transparent;
+}
+
+.phase-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.phase-list::-webkit-scrollbar-thumb {
+    background: rgba(177, 130, 255, 0.55);
+    border-radius: 10px;
+}
+
+/* ==========================================
+   INDIVIDUAL PHASE
+========================================== */
+
+.phase {
+    position: relative;
+
+    border-bottom: 1px solid rgba(183, 150, 255, 0.17);
+}
+
+.phase summary {
+    min-height: 57px;
+    padding: 6px 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    list-style: none;
+    cursor: pointer;
+
+    background: transparent;
+
+    transition: background 0.2s ease;
+}
+
+.phase summary::-webkit-details-marker {
+    display: none;
+}
+
+.phase summary::marker {
+    content: "";
+}
+
+.phase summary::after {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    margin-left: auto;
+    margin-right: 5px;
+
+    border-right: 2px solid #e3d7ff;
+    border-bottom: 2px solid #e3d7ff;
+
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.phase[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.phase summary:hover {
+    background: rgba(167, 108, 255, 0.14);
+}
+
+.phase[open] summary {
+    background: rgba(145, 81, 238, 0.10);
+}
+
+/* ==========================================
+   PHASE NUMBER BADGES
+========================================== */
+
+.phase-number {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        140deg,
+        #e33aff,
+        #8a18ff
+    );
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    box-shadow:
+        0 0 10px rgba(204, 45, 255, 0.65),
+        0 0 20px rgba(157, 43, 255, 0.35);
+}
+
+/* ==========================================
+   PHASE ICONS
+========================================== */
+
+.phase-icon {
+    width: 31px;
+    height: 34px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--blue);
+
+    filter: drop-shadow(0 0 5px rgba(50, 177, 255, 0.32));
+}
+
+.phase-icon svg {
+    width: 29px;
+    height: 29px;
+}
+
+/* ==========================================
+   PHASE TITLES AND STATUS
+========================================== */
+
+.phase-heading {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.phase-heading strong {
+    color: #fff;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.35;
+}
+
+.phase-heading small {
+    color: #d3c9eb;
+    font-size: 9px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   PHASE CONTENT
+========================================== */
+
+.phase-content {
+    padding: 0 11px 10px 52px;
+}
+
+.phase-content > p {
+    margin: 0 0 7px;
+
+    color: #d0c5e9;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   PHASE RESULT BOXES
+========================================== */
+
+.phase-result {
+    width: 100%;
+    max-height: 230px;
+
+    padding: 8px;
+
+    overflow: auto;
+
+    border: 1px solid rgba(158, 125, 226, 0.20);
+    border-radius: 7px;
+
+    background: rgba(14, 12, 47, 0.83);
+
+    color: #eee8ff;
+
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 10px;
+    line-height: 1.55;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    scrollbar-width: thin;
+    scrollbar-color: #7655bb transparent;
+}
+
+.phase-result::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.phase-result::-webkit-scrollbar-thumb {
+    background: #7655bb;
+    border-radius: 8px;
+}
+
+/* ==========================================
+   RESULT TABLES
+========================================== */
+
+.phase-result table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+
+    color: #f4edff;
+    font-size: 9px;
+}
+
+.phase-result th,
+.phase-result td {
+    padding: 4px 5px;
+    text-align: left;
+
+    border: 1px solid rgba(162, 132, 220, 0.22);
+
+    overflow-wrap: anywhere;
+}
+
+.phase-result th {
+    background: rgba(104, 72, 168, 0.28);
+    color: #e8dcff;
+    font-weight: 700;
+}
+
+.phase-result td {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+/* ==========================================
+   STATUS INDICATORS
+========================================== */
+
+.status-success {
+    color: var(--green) !important;
+}
+
+.status-error {
+    color: var(--red) !important;
+}
+
+.status-pending {
+    color: #d3c9eb !important;
+}
+
+/* ==========================================
+   SIDEBAR FOOTER
+========================================== */
+
+.sidebar-footer {
+    min-height: 30px;
+    padding: 8px;
+
+    text-align: center;
+
+    color: #c7b9e9;
+    font-size: 9px;
+
+    background: rgba(42, 29, 100, 0.90);
+    border-top: 1px solid rgba(181, 142, 255, 0.19);
+}
+
+.sidebar-footer span {
+    color: #d66bff;
+}
+
+/* ==========================================
+   GLOBAL SCROLLBARS
+========================================== */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(159, 118, 231, 0.65) rgba(255, 255, 255, 0.04);
+}
+
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+*::-webkit-scrollbar-thumb {
+    background: rgba(159, 118, 231, 0.65);
+    border-radius: 10px;
+}
+
+/* ==========================================
+   RESPONSIVE - SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1050px) {
+    .workspace {
+        grid-template-columns: minmax(0, 1fr) 330px;
+        gap: 11px;
+        padding: 11px;
+    }
+
+    .left-column {
+        gap: 11px;
+    }
+
+    .brand-name {
+        font-size: 22px;
+    }
+
+    .tagline {
+        font-size: 11px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 800px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+        background-attachment: scroll;
+    }
+
+    .topbar {
+        padding: 0 12px;
+    }
+
+    .workspace {
+        height: auto;
+        min-height: calc(100vh - 68px);
+
+        grid-template-columns: 1fr;
+    }
+
+    .left-column {
+        grid-template-rows: 430px 220px;
+    }
+
+    .phase-sidebar {
+        min-height: 520px;
+        max-height: 750px;
+    }
+
+    .phase-list {
+        overflow-y: auto;
+    }
+
+    .phase-result {
+        max-height: 300px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE - MOBILE
+========================================== */
+
+@media (max-width: 520px) {
+    .topbar {
+        min-height: 65px;
+        height: auto;
+
+        padding: 10px 11px;
+
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .brand-area {
+        gap: 8px;
+    }
+
+    .logo {
+        width: 32px;
+        height: 32px;
+        font-size: 21px;
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .brand-divider {
+        height: 23px;
+        margin: 0 3px;
+    }
+
+    .tagline {
+        font-size: 10px;
+    }
+
+    .top-actions {
+        gap: 7px;
+    }
+
+    #language {
+        width: 67px;
+        height: 36px;
+    }
+
+    .run-btn {
+        min-width: 105px;
+        height: 36px;
+        padding: 0 11px;
+        font-size: 11px;
+    }
+
+    .workspace {
+        padding: 9px;
+        gap: 10px;
+    }
+
+    .left-column {
+        grid-template-rows: 390px 220px;
+        gap: 10px;
+    }
+
+    .editor-toolbar,
+    .output-toolbar {
+        padding: 0 8px;
+    }
+
+    .section-title {
+        font-size: 12px;
+    }
+
+    .toolbar-btn {
+        min-width: 34px;
+        padding: 0 8px;
+    }
+
+    .toolbar-btn span {
+        font-size: 10px;
+    }
+
+    .phase-sidebar {
+        min-height: 500px;
+    }
+
+    .phase summary {
+        padding: 7px 9px;
+    }
+
+    .phase-content {
+        padding-left: 48px;
+    }
+}
+
+/* ==========================================
+   VERY SMALL SCREENS
+========================================== */
+
+@media (max-width: 360px) {
+    .tagline,
+    .brand-divider {
+        display: none;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .run-btn {
+        min-width: 94px;
+    }
+}
+
+
+/* ==========================================
+   INTERACTIVE TERMINAL INPUT
+========================================== */
+
+.output-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.output-content .output-program {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    flex: 1;
+    min-height: 0;
+}
+
+.terminal-input-row {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    padding: 10px 0 0;
+    margin-top: 10px;
+    border-top: 1px solid #342b4a;
+    background: rgba(12, 13, 39, 0.98);
+}
+
+.terminal-prompt {
+    color: #a78bfa;
+    font-weight: 700;
+}
+
+.terminal-input {
+    flex: 1;
+    min-width: 0;
+    background: #0e102d;
+    color: #f5edff;
+    border: 1px solid #493b70;
+    border-radius: 6px;
+    padding: 10px 12px;
+    outline: none;
+    font: inherit;
+}
+
+.terminal-input:focus {
+    border-color: #a78bfa;
+}
+
+.terminal-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.terminal-send-btn {
+    background: #6d4aff;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.terminal-send-btn:hover {
+    background: #805fff;
+}
+
+.terminal-send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   TRANSLUCENT PURPLE GLASS EFFECT
+========================================== */
+
+.editor-card {
+    background: rgba(27, 19, 76, 0.76);
+    border: 1px solid rgba(190, 155, 255, 0.20);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.phase-sidebar {
+    background: rgba(36, 25, 91, 0.76);
+    border: 1px solid rgba(190, 155, 255, 0.20);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.phase {
+    background: rgba(112, 76, 190, 0.12);
+    border: 1px solid rgba(190, 155, 255, 0.13);
+    border-radius: 9px;
+    margin-bottom: 8px;
+}
+
+.phase-result {
+    background: rgba(14, 12, 47, 0.72);
+}
