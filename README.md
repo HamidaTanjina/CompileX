@@ -401,7 +401,6 @@ Example request body:
 Interactive execution is also available through dedicated session endpoints.
 
 ## Error Handling
-
 CompileX demonstrates different categories of compiler errors.
 
 | Error Type | Description | Example |
