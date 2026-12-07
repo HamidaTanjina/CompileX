@@ -17,18 +17,45 @@ function runCompilation(command, args, cwd) {
         let stdout = "";
         let stderr = "";
         let timedOut = false;
+        const maxOutput = 1024 * 1024;
+        let outputLimitReached = false;
 
         const timer = setTimeout(() => {
             timedOut = true;
             child.kill();
         }, 15000);
 
+        function collectCompilationOutput(target, data) {
+            if (outputLimitReached) return;
+
+            const chunk = data.toString();
+            const remaining = maxOutput - stdout.length - stderr.length;
+
+            if (remaining <= 0) {
+                outputLimitReached = true;
+                child.kill();
+                return;
+            }
+
+            target.value += chunk.slice(0, remaining);
+
+            if (chunk.length > remaining) {
+                outputLimitReached = true;
+                child.kill();
+            }
+        }
+
+        const stdoutBuffer = { value: "" };
+        const stderrBuffer = { value: "" };
+
         child.stdout.on("data", data => {
-            stdout += data.toString();
+            collectCompilationOutput(stdoutBuffer, data);
+            stdout = stdoutBuffer.value;
         });
 
         child.stderr.on("data", data => {
-            stderr += data.toString();
+            collectCompilationOutput(stderrBuffer, data);
+            stderr = stderrBuffer.value;
         });
 
         child.on("error", error => {
@@ -38,7 +65,7 @@ function runCompilation(command, args, cwd) {
 
         child.on("close", code => {
             clearTimeout(timer);
-            resolve({ code, stdout, stderr, timedOut });
+            resolve({ code, stdout, stderr, timedOut, outputLimitReached });
         });
     });
 }
@@ -105,7 +132,7 @@ async function startInteractiveExecution(language, sourceCode) {
             directory
         );
 
-        if (compilation.timedOut || compilation.code !== 0) {
+        if (compilation.timedOut || compilation.outputLimitReached || compilation.code !== 0) {
             await fs.rm(directory, { recursive: true, force: true });
 
             return {
@@ -113,7 +140,9 @@ async function startInteractiveExecution(language, sourceCode) {
                 stage: "compilation",
                 output: compilation.timedOut
                     ? "Compilation timed out."
-                    : compilation.stderr || compilation.stdout || "Compilation failed."
+                    : compilation.outputLimitReached
+                        ? "Compilation output limit reached (1 MB)."
+                        : compilation.stderr || compilation.stdout || "Compilation failed."
             };
         }
 
@@ -135,19 +164,31 @@ async function startInteractiveExecution(language, sourceCode) {
             exitCode: null,
             stage: "execution",
             cleanupTimer: null,
-            executionTimer: null
+            executionTimer: null,
+            shuttingDown: false
         };
 
         sessions.set(sessionId, session);
 
-        function appendOutput(data) {
-            session.output += data.toString();
+        let outputLimitReached = false;
 
-            if (session.output.length > 1024 * 1024) {
-                session.output = session.output.slice(-1024 * 1024);
-                session.output += "\nOutput limit reached. Program stopped.\n";
-                child.kill();
+        function appendOutput(data) {
+            if (outputLimitReached) return;
+
+            const chunk = data.toString();
+            const maxOutput = 1024 * 1024;
+            const remaining = maxOutput - session.output.length;
+
+            if (chunk.length <= remaining) {
+                session.output += chunk;
+                return;
             }
+
+            session.output += chunk.slice(0, Math.max(0, remaining));
+            session.output += "\nOutput limit reached. Program stopped.\n";
+
+            outputLimitReached = true;
+            child.kill();
         }
 
         child.stdout.on("data", appendOutput);
@@ -180,13 +221,15 @@ async function startInteractiveExecution(language, sourceCode) {
                     : `Program exited with code ${code}.`;
             }
 
-            session.cleanupTimer = setTimeout(async () => {
-                sessions.delete(sessionId);
-                await fs.rm(directory, {
-                    recursive: true,
-                    force: true
-                });
-            }, 120000);
+            if (!session.shuttingDown) {
+                session.cleanupTimer = setTimeout(async () => {
+                    sessions.delete(sessionId);
+                    await fs.rm(directory, {
+                        recursive: true,
+                        force: true
+                    });
+                }, 120000);
+            }
         });
 
         return {
@@ -258,5 +301,39 @@ module.exports = {
     startInteractiveExecution,
     getInteractiveOutput,
     sendInteractiveInput,
-    stopInteractiveExecution
+    stopInteractiveExecution,
+    cleanupInteractiveSessions
 };
+
+async function cleanupInteractiveSessions() {
+    const activeSessions = Array.from(sessions.values());
+
+    sessions.clear();
+
+    await Promise.all(activeSessions.map(async session => {
+        session.shuttingDown = true;
+
+        clearTimeout(session.cleanupTimer);
+        clearTimeout(session.executionTimer);
+
+        if (session.running && session.child) {
+            await new Promise(resolve => {
+                const timer = setTimeout(resolve, 3000);
+
+                session.child.once("close", () => {
+                    clearTimeout(timer);
+                    resolve();
+                });
+
+                session.child.kill();
+            });
+        }
+
+        await fs.rm(session.directory, {
+            recursive: true,
+            force: true,
+            maxRetries: 5,
+            retryDelay: 200
+        });
+    }));
+}

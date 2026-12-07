@@ -314,7 +314,7 @@ body {
     align-items: center;
     justify-content: space-between;
 
-    background: rgba(66, 45, 143, 0.52);
+    background: linear-gradient(110deg, rgba(91, 48, 174, 0.94), rgba(53, 31, 119, 0.96), rgba(83, 43, 158, 0.92));
     border-bottom: 1px solid rgba(164, 123, 255, 0.25);
 }
 
@@ -474,8 +474,8 @@ body {
 }
 
 .output-toolbar {
-    height: 40px;
-    min-height: 40px;
+    height: 42px;
+    min-height: 42px;
 }
 
 .output-content {
@@ -490,7 +490,7 @@ body {
     color: #f7f3ff;
 
     font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 14px;
+    font-size: 19px;
     line-height: 1.65;
 
     white-space: pre-wrap;
@@ -561,14 +561,15 @@ body {
 ========================================== */
 
 .sidebar-heading {
-    min-height: 54px;
-    padding: 9px 15px;
+    height: 42px;
+    min-height: 42px;
+    padding: 6px 15px;
 
     display: flex;
     align-items: center;
     gap: 12px;
 
-    background: rgba(57, 39, 130, 0.65);
+    background: linear-gradient(110deg, rgba(91, 48, 174, 0.94), rgba(53, 31, 119, 0.96), rgba(83, 43, 158, 0.92));
     border-bottom: 1px solid rgba(177, 139, 255, 0.20);
 }
 
@@ -1110,13 +1111,12 @@ body {
 .output-content .output-program {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    flex: 1;
+    flex: 0 0 auto;
     min-height: 0;
 }
 
 .terminal-input-row {
-    position: sticky;
-    bottom: 0;
+    position: static;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -1175,18 +1175,22 @@ body {
    TRANSLUCENT PURPLE GLASS EFFECT
 ========================================== */
 
-.editor-card {
-    background: rgba(27, 19, 76, 0.76);
-    border: 1px solid rgba(190, 155, 255, 0.20);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
+.editor-card,
+.output-card,
 .phase-sidebar {
-    background: rgba(36, 25, 91, 0.76);
-    border: 1px solid rgba(190, 155, 255, 0.20);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: linear-gradient(
+        145deg,
+        rgba(35, 22, 91, 0.98),
+        rgba(17, 13, 54, 0.98)
+    );
+
+    border: 1px solid rgba(174, 117, 255, 0.68);
+    border-radius: 13px;
+
+    box-shadow:
+        0 0 18px rgba(139, 53, 255, 0.22),
+        0 0 4px rgba(189, 112, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .phase {
@@ -1199,3 +1203,3257 @@ body {
 .phase-result {
     background: rgba(14, 12, 47, 0.72);
 }
+
+/* PHASE 1 - LEXICAL ANALYZER REPORT */
+.lexical-report {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+.lexical-section-title {
+    color: #e8dcff;
+    font-size: 11px;
+    font-weight: 750;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(183, 150, 255, 0.22);
+}
+
+.lexical-report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.lexical-report-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid rgba(158, 125, 226, 0.22);
+    border-radius: 6px;
+    background: rgba(104, 72, 168, 0.13);
+}
+
+.lexical-report-card span,
+.lexical-stat-label {
+    color: #cfc2e9;
+    font-size: 9px;
+}
+
+.lexical-report-card strong {
+    color: #ffffff;
+    font-size: 12px;
+}
+
+.lexical-good,
+.lexical-success-message {
+    color: #55e6a5 !important;
+}
+
+.lexical-bad {
+    color: #ff7777 !important;
+}
+
+.lexical-table-wrap {
+    width: 100%;
+    max-height: 260px;
+    overflow: auto;
+    border: 1px solid rgba(162, 132, 220, 0.22);
+    border-radius: 6px;
+}
+
+.lexical-token-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #f4edff;
+    font-size: 9px;
+}
+
+.lexical-token-table th,
+.lexical-token-table td {
+    padding: 5px 6px;
+    text-align: left;
+    border: 1px solid rgba(162, 132, 220, 0.18);
+    overflow-wrap: anywhere;
+}
+
+.lexical-token-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #30205b;
+    color: #e8dcff;
+}
+
+.lexical-token-table td {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.lexical-token-value {
+    color: #c9a8ff;
+}
+
+.lexical-token-type {
+    color: #8fdcff;
+}
+
+.lexical-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.lexical-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 6px;
+    border: 1px solid rgba(158, 125, 226, 0.22);
+    border-radius: 6px;
+    background: rgba(104, 72, 168, 0.13);
+}
+
+.lexical-stat-card strong {
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.lexical-keyword { border-left: 3px solid #c084fc; }
+.lexical-identifier { border-left: 3px solid #60a5fa; }
+.lexical-operator { border-left: 3px solid #fbbf24; }
+.lexical-literal { border-left: 3px solid #4ade80; }
+.lexical-punctuation { border-left: 3px solid #fb923c; }
+.lexical-preprocessor { border-left: 3px solid #38bdf8; }
+
+.lexical-success-message {
+    padding: 9px;
+    border: 1px solid rgba(85, 230, 165, 0.25);
+    border-radius: 6px;
+    background: rgba(38, 160, 105, 0.10);
+    font-size: 10px;
+}
+
+.lexical-success-icon {
+    font-weight: 800;
+    margin-right: 5px;
+}
+
+.lexical-error-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #ff8888;
+    font-size: 10px;
+}
+/* REFERENCE MATCH - LEXICAL ANALYZER CONTENT */
+.lexical-report {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+.lexical-reference-section {
+    width: 100%;
+    min-width: 0;
+}
+
+.lexical-reference-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #f1eaff;
+    font-size: 11px;
+    font-weight: 750;
+    padding: 4px 5px 6px;
+}
+
+.lexical-section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    background: linear-gradient(145deg, #7438ff, #3212a5);
+    box-shadow: 0 0 9px rgba(133, 64, 255, .42);
+}
+
+.lexical-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 9px;
+    border: 1px solid rgba(154, 119, 255, .35);
+    border-radius: 7px;
+    background: rgba(8, 12, 48, .62);
+}
+
+.lexical-summary > div {
+    display: grid;
+    grid-template-columns:  minmax(110px, 34%) 1fr;
+    gap: 8px;
+    align-items: center;
+    min-height: 23px;
+    color: #e7e1ff;
+    font-size: 11px;
+}
+
+.lexical-summary > div span::after {
+    content: ":";
+    float: right;
+    margin-right: 5px;
+    color: #bcb2e8;
+}
+
+.lexical-summary b {
+    color: #65e9e5;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.lexical-summary b.lexical-good {
+    color: #35ec83 !important;
+}
+
+.lexical-summary b.lexical-bad {
+    color: #ff7373 !important;
+}
+
+.lexical-table-wrap {
+    width: 100%;
+    max-height: 195px;
+    overflow: auto;
+    border: 1px solid rgba(150, 124, 232, .34);
+    border-radius: 5px;
+    background: rgba(8, 11, 43, .58);
+}
+
+.lexical-token-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    color: #f1edff;
+    font-size: 10px;
+}
+
+.lexical-token-table th,
+.lexical-token-table td {
+    padding: 5px 6px;
+    text-align: left;
+    border: 1px solid rgba(145, 126, 205, .22);
+    overflow-wrap: anywhere;
+}
+
+.lexical-token-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #211750;
+    color: #f4edff;
+    font-weight: 750;
+}
+
+.lexical-token-table th:nth-child(1) { width: 12%; }
+.lexical-token-table th:nth-child(2) { width: 25%; }
+.lexical-token-table th:nth-child(3) { width: 34%; }
+.lexical-token-table th:nth-child(4) { width: 12%; }
+.lexical-token-table th:nth-child(5) { width: 17%; }
+
+.lexical-token-table td {
+    background: rgba(255, 255, 255, .018);
+}
+
+.lexical-token-value {
+    color: #e2d4ff;
+}
+
+.lexical-token-type {
+    color: #a9dfff;
+}
+
+.lexical-table-footer {
+    padding: 4px 7px 0;
+    color: #a99acb;
+    font-size: 9px;
+}
+
+.lexical-stat-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px 9px;
+    padding: 5px 7px 7px;
+    border: 1px solid rgba(150, 124, 232, .24);
+    border-radius: 6px;
+    background: rgba(8, 12, 48, .52);
+}
+
+.lexical-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: #eee9ff;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.lexical-stat-item strong {
+    color: #ffffff;
+    font-size: 11px;
+}
+
+.lexical-stat-dot {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 7px currentColor;
+}
+
+.lexical-dot-keyword { background: #18bdf2; color: #18bdf2; }
+.lexical-dot-identifier { background: #22e779; color: #22e779; }
+.lexical-dot-operator { background: #ffad32; color: #ffad32; }
+.lexical-dot-literal { background: #963cff; color: #963cff; }
+.lexical-dot-punctuation { background: #37d9ec; color: #37d9ec; }
+
+.lexical-success-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid rgba(43, 224, 129, .32);
+    border-radius: 6px;
+    background: rgba(20, 159, 91, .19);
+    color: #45ee91 !important;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.lexical-success-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    flex: 0 0 19px;
+    border-radius: 50%;
+    background: #29e77d;
+    color: #063d26;
+    font-weight: 900;
+}
+
+.lexical-error-list {
+    padding: 8px;
+    border: 1px solid rgba(255, 100, 100, .3);
+    border-radius: 6px;
+    color: #ff8888;
+    font-size: 10px;
+}
+
+@media (max-width: 600px) {
+    .lexical-stat-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* FIX: ONE CONTINUOUS LEXICAL ANALYZER RESULT BOX */
+#lexicalResult.phase-result {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    padding: 9px !important;
+    box-sizing: border-box !important;
+    display: block !important;
+}
+
+#lexicalResult .lexical-report {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#lexicalResult .lexical-table-wrap {
+    max-height: 195px !important;
+    overflow: auto !important;
+}
+
+#lexicalResult .lexical-reference-section {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* PHASE 01 - REFERENCE HEADER AND CONTENT ALIGNMENT */
+.phase:has(#lexicalResult) > .phase-content {
+    padding: 0 10px 10px 10px !important;
+}
+
+.phase:has(#lexicalResult) .phase-heading {
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.phase:has(#lexicalResult) .phase-heading strong {
+    font-size: 13px;
+    font-weight: 750;
+    color: #ffffff;
+}
+
+.phase:has(#lexicalResult) .phase-heading small {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 8px;
+    border: 1px solid rgba(40, 235, 133, .42);
+    border-radius: 20px;
+    background: rgba(22, 190, 100, .15);
+    color: #43ed91;
+    font-size: 9px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+    .phase:has(#lexicalResult) > .phase-content {
+        padding: 0 9px 10px 9px !important;
+    }
+}
+/* ==========================================
+   PHASE 02 - SYNTAX ANALYZER REFERENCE REPORT
+========================================== */
+
+.phase:has(#syntaxResult) > .phase-content {
+    padding: 0 10px 12px 10px !important;
+}
+
+.phase:has(#syntaxResult) .phase-heading {
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.phase:has(#syntaxResult) .phase-heading strong {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.phase:has(#syntaxResult) .phase-heading small {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 9px;
+    border: 1px solid rgba(40, 235, 133, .42);
+    border-radius: 20px;
+    background: rgba(22, 190, 100, .15);
+    color: #43ed91;
+    font-size: 9px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+#syntaxResult.phase-result {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 10px !important;
+    box-sizing: border-box !important;
+    display: block !important;
+    white-space: normal !important;
+}
+
+#syntaxResult .syntax-report {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    color: #eee8ff;
+    font-family: inherit;
+}
+
+#syntaxResult .syntax-section {
+    width: 100%;
+    min-width: 0;
+}
+
+#syntaxResult .syntax-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 9px;
+    color: #f3edff;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+#syntaxResult .syntax-section-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    border: 1px solid rgba(174, 135, 255, .3);
+    border-radius: 7px;
+    background: rgba(126, 83, 213, .2);
+    color: #c7a7ff;
+    font-size: 13px;
+}
+
+#syntaxResult .syntax-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+#syntaxResult .syntax-summary-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 11px;
+    border: 1px solid rgba(158, 125, 226, .23);
+    border-radius: 8px;
+    background: rgba(25, 19, 65, .72);
+}
+
+#syntaxResult .syntax-summary-label {
+    color: #bcb0d8;
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+#syntaxResult .syntax-summary-card strong {
+    color: #f4edff;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#syntaxResult .syntax-good-text {
+    color: #43ed91 !important;
+}
+
+#syntaxResult .syntax-bad-text {
+    color: #ff777f !important;
+}
+
+#syntaxResult .syntax-result-panel,
+#syntaxResult .syntax-validation-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid rgba(40, 235, 133, .27);
+    border-radius: 8px;
+    background: rgba(19, 150, 83, .10);
+}
+
+#syntaxResult .syntax-result-panel.is-error,
+#syntaxResult .syntax-validation-panel.is-error {
+    border-color: rgba(255, 104, 117, .3);
+    background: rgba(190, 48, 65, .10);
+}
+
+#syntaxResult .syntax-result-symbol,
+#syntaxResult .syntax-validation-icon {
+    display: grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(35, 210, 119, .17);
+    color: #43ed91;
+    font-weight: 800;
+}
+
+#syntaxResult .is-error .syntax-result-symbol,
+#syntaxResult .is-error .syntax-validation-icon {
+    background: rgba(255, 90, 105, .15);
+    color: #ff777f;
+}
+
+#syntaxResult .syntax-result-panel strong,
+#syntaxResult .syntax-validation-panel strong {
+    display: block;
+    margin: 1px 0 4px;
+    color: #e9fff2;
+    font-size: 11px;
+}
+
+#syntaxResult .syntax-result-panel.is-error strong,
+#syntaxResult .syntax-validation-panel.is-error strong {
+    color: #ffb3b8;
+}
+
+#syntaxResult .syntax-result-panel p,
+#syntaxResult .syntax-validation-panel p {
+    margin: 0;
+    color: #c8c0d9;
+    font-size: 10px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+#syntaxResult .syntax-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 21px;
+    height: 21px;
+    margin-left: auto;
+    padding: 0 6px;
+    border-radius: 20px;
+    background: rgba(126, 83, 213, .2);
+    color: #d6bdff;
+    font-size: 10px;
+}
+
+#syntaxResult .syntax-table-wrap {
+    width: 100%;
+    max-height: 220px;
+    overflow: auto;
+    border: 1px solid rgba(158, 125, 226, .22);
+    border-radius: 8px;
+}
+
+#syntaxResult .syntax-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #eee8ff;
+    font-size: 10px;
+}
+
+#syntaxResult .syntax-table th,
+#syntaxResult .syntax-table td {
+    padding: 8px 9px;
+    border: 1px solid rgba(162, 132, 220, .18);
+    text-align: left;
+    vertical-align: top;
+}
+
+#syntaxResult .syntax-table th {
+    position: sticky;
+    top: 0;
+    background: #30205b;
+    color: #e8dcff;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+#syntaxResult .syntax-table td {
+    background: rgba(255, 255, 255, .025);
+    overflow-wrap: anywhere;
+}
+
+#syntaxResult .syntax-empty-cell {
+    padding: 13px !important;
+    color: #43ed91;
+    text-align: center !important;
+}
+
+#syntaxResult .syntax-no-errors {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 15px 10px;
+    border: 1px solid rgba(40, 235, 133, .27);
+    border-radius: 8px;
+    background: rgba(19, 150, 83, .10);
+    text-align: center;
+}
+
+#syntaxResult .syntax-no-errors > span {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: rgba(35, 210, 119, .17);
+    color: #43ed91;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+#syntaxResult .syntax-no-errors strong {
+    color: #43ed91;
+    font-size: 11px;
+}
+
+#syntaxResult .syntax-no-errors p {
+    margin: 0;
+    color: #c8c0d9;
+    font-size: 9px;
+}
+
+@media (max-width: 520px) {
+    .phase:has(#syntaxResult) > .phase-content {
+        padding: 0 9px 10px 9px !important;
+    }
+
+    #syntaxResult .syntax-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #syntaxResult .syntax-table {
+        min-width: 490px;
+    }
+}
+
+/* ==========================================
+   PHASE 02 - ACTUAL PARSER TRACE
+========================================== */
+
+#syntaxResult .syntax-trace-description {
+    margin: -3px 0 9px;
+    color: #bcb0d8;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+#syntaxResult .syntax-trace-table-wrap {
+    width: 100%;
+    max-height: 340px;
+    overflow: auto;
+    border: 1px solid rgba(158, 125, 226, .24);
+    border-radius: 8px;
+    background: rgba(14, 12, 47, .72);
+}
+
+#syntaxResult .syntax-trace-table {
+    width: 100%;
+    min-width: 690px;
+    border-collapse: collapse;
+    color: #eee8ff;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+#syntaxResult .syntax-trace-table th,
+#syntaxResult .syntax-trace-table td {
+    padding: 7px 8px;
+    border: 1px solid rgba(162, 132, 220, .16);
+    text-align: left;
+    vertical-align: top;
+}
+
+#syntaxResult .syntax-trace-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #30205b;
+    color: #e8dcff;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+#syntaxResult .syntax-trace-table td {
+    background: rgba(255, 255, 255, .02);
+    overflow-wrap: anywhere;
+}
+
+#syntaxResult .syntax-trace-table tbody tr:hover td {
+    background: rgba(126, 83, 213, .12);
+}
+
+#syntaxResult .syntax-trace-table td:first-child {
+    color: #c7a7ff;
+    text-align: center;
+    font-weight: 700;
+}
+
+#syntaxResult .syntax-trace-action {
+    display: inline-block;
+    padding: 2px 5px;
+    border: 1px solid rgba(174, 135, 255, .24);
+    border-radius: 4px;
+    background: rgba(126, 83, 213, .16);
+    color: #d6bdff;
+    white-space: nowrap;
+}
+
+#syntaxResult .syntax-trace-token {
+    color: #72d9ff;
+    font-weight: 700;
+}
+
+#syntaxResult .syntax-trace-empty {
+    padding: 15px;
+    border: 1px solid rgba(158, 125, 226, .2);
+    border-radius: 8px;
+    background: rgba(25, 19, 65, .55);
+    color: #c8c0d9;
+    text-align: center;
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   COMPILEX - PHASE 02 / PHASE 03 FULL VIEW
+========================================== */
+
+.workspace.analysis-mode {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+}
+
+.workspace.analysis-mode .left-column,
+.workspace.analysis-mode .phase-sidebar {
+    display: none !important;
+}
+
+#analysisWorkspace {
+    display: none;
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.workspace.analysis-mode #analysisWorkspace {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1 / -1;
+    min-width: 0;
+    min-height: 0;
+}
+
+.analysis-toolbar {
+    flex: 0 0 auto;
+    min-height: 64px;
+    padding: 10px 17px;
+    margin-bottom: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    border: 1px solid rgba(157, 110, 255, .42);
+    border-radius: 12px;
+    background: rgba(36, 25, 91, .94);
+    box-shadow: 0 0 18px rgba(121, 48, 255, .16);
+}
+
+.analysis-toolbar-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.analysis-toolbar-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: rgba(126, 83, 213, .24);
+    color: #c7a7ff;
+    font-size: 19px;
+}
+
+.analysis-toolbar-heading strong {
+    display: block;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.analysis-toolbar-heading small {
+    display: block;
+    margin-top: 3px;
+    color: #c8bce7;
+    font-size: 10px;
+}
+
+#backToEditorBtn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+
+    border: 1px solid rgba(185, 150, 255, .45);
+    border-radius: 8px;
+    background: rgba(126, 83, 213, .22);
+    color: #f3eaff;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+#backToEditorBtn:hover {
+    background: rgba(126, 83, 213, .42);
+    border-color: #b996ff;
+}
+
+.analysis-panels {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.analysis-panel-slot {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.analysis-panel-slot > .phase {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    border: 1px solid rgba(157, 110, 255, .56);
+    border-radius: 13px;
+    background: rgba(36, 25, 91, .94);
+    box-shadow: 0 0 20px rgba(121, 48, 255, .18);
+}
+
+.analysis-panel-slot > .phase > summary {
+    flex: 0 0 auto;
+    min-height: 65px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(177, 139, 255, .20);
+    background: rgba(57, 39, 130, .65);
+}
+
+.analysis-panel-slot > .phase > .phase-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px 14px;
+    overflow: hidden;
+}
+
+.analysis-panel-slot > .phase > .phase-content > p {
+    flex: 0 0 auto;
+    margin-bottom: 9px;
+    font-size: 11px;
+}
+
+.analysis-panel-slot > .phase .phase-result,
+.analysis-panel-slot > .phase #syntaxResult,
+.analysis-panel-slot > .phase #astResult {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: none !important;
+    padding: 12px;
+    overflow: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+}
+
+#syntaxResult .syntax-trace-table.syntax-trace-compact {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 10px;
+}
+
+#syntaxResult .syntax-trace-compact th,
+#syntaxResult .syntax-trace-compact td {
+    padding: 8px 7px;
+}
+
+#syntaxResult .syntax-trace-compact th:nth-child(1) {
+    width: 9%;
+}
+
+#syntaxResult .syntax-trace-compact th:nth-child(2) {
+    width: 22%;
+}
+
+#syntaxResult .syntax-trace-compact th:nth-child(3) {
+    width: 49%;
+}
+
+#syntaxResult .syntax-trace-compact th:nth-child(4) {
+    width: 20%;
+}
+
+#syntaxResult .syntax-trace-status {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+#syntaxResult .syntax-trace-status.ok {
+    color: #43ed91;
+}
+
+#syntaxResult .syntax-trace-status.error {
+    color: #ff777f;
+}
+
+#syntaxResult .syntax-trace-status.recovery {
+    color: #ffc66d;
+}
+
+#syntaxResult .syntax-trace-status.checked {
+    color: #c7a7ff;
+}
+
+#syntaxResult .syntax-trace-table tbody tr {
+    cursor: help;
+}
+
+/* AST TREE */
+
+#astResult .ast-report {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+    color: #eee8ff;
+    font-family: inherit;
+}
+
+#astResult .ast-section {
+    min-width: 0;
+}
+
+#astResult .ast-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 9px;
+    color: #f3edff;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+#astResult .ast-section-icon {
+    width: 23px;
+    height: 23px;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(174, 135, 255, .3);
+    border-radius: 7px;
+    background: rgba(126, 83, 213, .2);
+    color: #c7a7ff;
+}
+
+#astResult .ast-description {
+    margin: 0 0 9px;
+    color: #bcb0d8;
+    font-size: 10px;
+}
+
+#astResult .ast-tree-container {
+    max-height: 430px;
+    min-height: 100px;
+    overflow: auto;
+    padding: 13px;
+    border: 1px solid rgba(158, 125, 226, .24);
+    border-radius: 8px;
+    background: rgba(14, 12, 47, .72);
+}
+
+#astResult .ast-tree,
+#astResult .ast-tree ul {
+    margin: 0;
+    padding-left: 20px;
+    list-style: none;
+}
+
+#astResult .ast-tree {
+    padding-left: 0;
+}
+
+#astResult .ast-tree ul {
+    margin-left: 12px;
+    border-left: 1px solid rgba(168, 133, 235, .35);
+}
+
+#astResult .ast-tree li {
+    position: relative;
+    padding: 4px 0 4px 12px;
+}
+
+#astResult .ast-tree ul > li::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 0;
+    width: 10px;
+    border-top: 1px solid rgba(168, 133, 235, .45);
+}
+
+#astResult .ast-tree-node {
+    max-width: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px;
+    border: 1px solid rgba(158, 125, 226, .24);
+    border-radius: 6px;
+    background: rgba(54, 39, 111, .55);
+    color: #eee8ff;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+#astResult .ast-tree-node:hover {
+    border-color: rgba(183, 146, 255, .75);
+    background: rgba(91, 62, 166, .48);
+}
+
+#astResult .ast-tree-node.selected {
+    border-color: #a98aff;
+    background: rgba(117, 77, 203, .45);
+    box-shadow: 0 0 10px rgba(142, 104, 255, .20);
+}
+
+#astResult .ast-root-node {
+    border-color: rgba(67, 237, 145, .45);
+}
+
+#astResult .ast-node-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #a98aff;
+    box-shadow: 0 0 7px rgba(169, 138, 255, .6);
+}
+
+#astResult .ast-root-node .ast-node-dot {
+    background: #43ed91;
+}
+
+#astResult .ast-node-label {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+#astResult .ast-node-type {
+    color: #bcb0d8;
+    font-size: 8px;
+}
+
+#astResult .ast-details-table-wrap {
+    overflow: auto;
+    border: 1px solid rgba(158, 125, 226, .22);
+    border-radius: 8px;
+}
+
+#astResult .ast-details-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+
+#astResult .ast-details-table th,
+#astResult .ast-details-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(162, 132, 220, .16);
+    text-align: left;
+}
+
+#astResult .ast-details-table th {
+    width: 38%;
+    color: #c7a7ff;
+    font-weight: 700;
+}
+
+#astResult .ast-details-table td {
+    color: #eee8ff;
+    overflow-wrap: anywhere;
+}
+
+#astResult .ast-statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+#astResult .ast-stat-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 11px;
+    border: 1px solid rgba(158, 125, 226, .23);
+    border-radius: 8px;
+    background: rgba(25, 19, 65, .72);
+}
+
+#astResult .ast-stat-card span {
+    color: #bcb0d8;
+    font-size: 9px;
+}
+
+#astResult .ast-stat-card strong {
+    color: #f4edff;
+    font-size: 16px;
+}
+
+#astResult .ast-empty {
+    padding: 12px;
+    color: #bcb0d8;
+    font-size: 10px;
+}
+
+@media (max-width: 800px) {
+    .workspace.analysis-mode {
+        height: auto;
+        min-height: calc(100vh - 68px);
+    }
+
+    .workspace.analysis-mode #analysisWorkspace {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .analysis-panels {
+        grid-template-columns: minmax(0, 1fr);
+        overflow: visible;
+    }
+
+    .analysis-panel-slot {
+        min-height: 550px;
+    }
+
+    .analysis-panel-slot > .phase {
+        min-height: 550px;
+    }
+}
+
+@media (max-width: 520px) {
+    .analysis-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #backToEditorBtn {
+        width: 100%;
+    }
+
+    .analysis-panel-slot {
+        min-height: 500px;
+    }
+
+    .analysis-panel-slot > .phase {
+        min-height: 500px;
+    }
+
+    #astResult .ast-statistics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   COMPILEX FINAL REFERENCE OVERRIDES
+   Correct old high-specificity rules in analysis mode.
+   ========================================================= */
+
+body.analysis-mode .phase summary {
+    gap: 24px;
+    padding: 8px 18px;
+}
+
+body.analysis-mode .phase-icon {
+    display: none !important;
+}
+
+body.analysis-mode .phase-number {
+    width: 56px;
+    height: 43px;
+    min-width: 56px;
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+body.analysis-mode .phase-heading strong {
+    font-size: clamp(18px, 1.8vw, 25px);
+    font-weight: 750;
+}
+
+body.analysis-mode .phase-heading small {
+    font-size: 12px;
+}
+
+/* Syntax report sections */
+body.analysis-mode #syntaxResult .syntax-report {
+    gap: 12px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body.analysis-mode #syntaxResult .syntax-section {
+    padding: 10px 12px;
+    border: 1px solid rgba(145, 104, 255, .43);
+    border-radius: 12px;
+    background: rgba(10, 12, 48, .48);
+}
+
+body.analysis-mode #syntaxResult .syntax-section-title {
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+body.analysis-mode #syntaxResult .syntax-section-icon {
+    width: 31px;
+    height: 31px;
+    flex-basis: 31px;
+    font-size: 19px;
+}
+
+/* Three summary items become the reference's three-row report */
+body.analysis-mode #syntaxResult .syntax-summary-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border: 1px solid rgba(139, 112, 224, .4);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+body.analysis-mode #syntaxResult .syntax-summary-card {
+    min-height: 28px;
+    padding: 5px 12px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    border: 0;
+    border-bottom: 1px solid rgba(139, 112, 224, .25);
+    border-radius: 0;
+    background: rgba(7, 12, 47, .55);
+}
+
+body.analysis-mode #syntaxResult .syntax-summary-card:last-child {
+    border-bottom: 0;
+}
+
+body.analysis-mode #syntaxResult .syntax-summary-label {
+    width: 175px;
+    flex: 0 0 175px;
+    color: #e3def7;
+    font-size: 14px;
+}
+
+body.analysis-mode #syntaxResult .syntax-summary-label::after {
+    content: ":";
+    margin-left: 10px;
+}
+
+body.analysis-mode #syntaxResult .syntax-summary-card strong {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* Parsing trace: fit the panel instead of forcing 690px width */
+body.analysis-mode #syntaxResult .syntax-trace-table-wrap {
+    width: 100%;
+    max-height: 42vh;
+    min-height: 0;
+    overflow: auto;
+}
+
+body.analysis-mode #syntaxResult .syntax-trace-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+body.analysis-mode #syntaxResult .syntax-trace-table th,
+body.analysis-mode #syntaxResult .syntax-trace-table td {
+    padding: 7px 8px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+body.analysis-mode #syntaxResult .syntax-trace-table th {
+    font-size: 13px;
+}
+
+body.analysis-mode #syntaxResult .syntax-trace-table th:nth-child(1),
+body.analysis-mode #syntaxResult .syntax-trace-table td:nth-child(1) {
+    width: 10%;
+    text-align: center;
+}
+
+body.analysis-mode #syntaxResult .syntax-trace-table th:nth-child(2),
+body.analysis-mode #syntaxResult .syntax-trace-table td:nth-child(2) {
+    width: 26%;
+}
+
+body.analysis-mode #syntaxResult .syntax-trace-table th:nth-child(3),
+body.analysis-mode #syntaxResult .syntax-trace-table td:nth-child(3) {
+    width: 44%;
+}
+
+body.analysis-mode #syntaxResult .syntax-trace-table th:nth-child(4),
+body.analysis-mode #syntaxResult .syntax-trace-table td:nth-child(4) {
+    width: 20%;
+}
+
+body.analysis-mode #syntaxResult .syntax-trace-status {
+    font-size: 12px;
+}
+
+/* Grammar validation and syntax error panels */
+body.analysis-mode #syntaxResult .syntax-validation-panel {
+    min-height: 75px;
+    padding: 9px 16px;
+    gap: 16px;
+}
+
+body.analysis-mode #syntaxResult .syntax-validation-icon {
+    width: 50px;
+    height: 50px;
+    flex-basis: 50px;
+    font-size: 34px;
+}
+
+body.analysis-mode #syntaxResult .syntax-validation-panel strong {
+    font-size: 17px;
+}
+
+body.analysis-mode #syntaxResult .syntax-validation-panel p {
+    font-size: 13px;
+}
+
+body.analysis-mode #syntaxResult .syntax-no-errors {
+    flex-direction: row;
+    align-items: center;
+    gap: 13px;
+    padding: 10px 15px;
+    text-align: left;
+}
+
+body.analysis-mode #syntaxResult .syntax-no-errors strong {
+    font-size: 15px;
+}
+
+body.analysis-mode #syntaxResult .syntax-no-errors p {
+    font-size: 12px;
+}
+
+/* AST typography and tables */
+body.analysis-mode #astResult .ast-section-title {
+    font-size: 17px;
+}
+
+body.analysis-mode #astResult .ast-node strong {
+    font-size: 13px;
+}
+
+body.analysis-mode #astResult .ast-node span {
+    font-size: 11px;
+}
+
+body.analysis-mode #astResult .ast-details-table,
+body.analysis-mode #astResult .ast-stats-table {
+    font-size: 13px;
+}
+
+body.analysis-mode #astResult .ast-details-table th,
+body.analysis-mode #astResult .ast-details-table td,
+body.analysis-mode #astResult .ast-stats-table th,
+body.analysis-mode #astResult .ast-stats-table td {
+    padding: 6px 10px;
+}
+
+@media (max-width: 900px) {
+    body.analysis-mode #syntaxResult .syntax-summary-card {
+        flex-wrap: wrap;
+    }
+
+    body.analysis-mode #syntaxResult .syntax-summary-label {
+        width: 150px;
+        flex-basis: 150px;
+    }
+
+    body.analysis-mode #syntaxResult .syntax-trace-table {
+        min-width: 490px;
+    }
+}
+/* =========================================================
+   COMPILEX - FINAL WORKSPACE SELECTOR AND AST CORRECTIONS
+   Uses the actual .workspace.analysis-mode structure
+========================================================= */
+
+.workspace.analysis-mode {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+    min-width: 0;
+    min-height: 0;
+}
+
+.workspace.analysis-mode .left-column,
+.workspace.analysis-mode .phase-sidebar {
+    display: none !important;
+}
+
+.workspace.analysis-mode #analysisWorkspace {
+    display: flex !important;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+.workspace.analysis-mode .analysis-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+}
+
+.workspace.analysis-mode .analysis-panel-slot {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.workspace.analysis-mode .analysis-panel-slot > .phase {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.workspace.analysis-mode .analysis-panel-slot > .phase > summary {
+    gap: 14px;
+    padding: 10px 15px;
+    min-height: 62px;
+}
+
+.workspace.analysis-mode .phase-icon {
+    display: inline-flex !important;
+    flex-shrink: 0;
+}
+
+.workspace.analysis-mode .phase-number {
+    flex-shrink: 0;
+}
+
+.workspace.analysis-mode .phase-heading {
+    min-width: 0;
+}
+
+.workspace.analysis-mode .phase-heading strong {
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.workspace.analysis-mode .phase-heading small {
+    font-size: 11px;
+}
+
+.workspace.analysis-mode .analysis-panel-slot > .phase > .phase-content {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 10px 12px;
+}
+
+.workspace.analysis-mode .analysis-panel-slot > .phase .phase-result,
+.workspace.analysis-mode #syntaxResult,
+.workspace.analysis-mode #astResult {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    max-height: none !important;
+    overflow: auto;
+}
+
+/* Syntax analysis report */
+
+.workspace.analysis-mode #syntaxResult .syntax-section {
+    padding: 9px 11px;
+    margin-bottom: 10px;
+}
+
+.workspace.analysis-mode #syntaxResult .syntax-section-title {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.workspace.analysis-mode #syntaxResult .syntax-section-icon {
+    display: inline-grid;
+}
+
+.workspace.analysis-mode #syntaxResult .syntax-summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+}
+
+.workspace.analysis-mode #syntaxResult .syntax-summary-card {
+    min-height: 30px;
+    padding: 5px 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.workspace.analysis-mode #syntaxResult .syntax-summary-label {
+    width: 155px;
+    flex: 0 0 155px;
+    font-size: 12px;
+}
+
+.workspace.analysis-mode #syntaxResult .syntax-summary-card strong {
+    font-size: 15px;
+}
+
+.workspace.analysis-mode #syntaxResult .syntax-trace-table-wrap {
+    width: 100%;
+    max-height: 38vh;
+    overflow: auto;
+}
+
+.workspace.analysis-mode #syntaxResult .syntax-trace-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+}
+
+.workspace.analysis-mode #syntaxResult .syntax-trace-table th,
+.workspace.analysis-mode #syntaxResult .syntax-trace-table td {
+    padding: 6px 7px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.workspace.analysis-mode #syntaxResult .syntax-validation-panel {
+    min-height: 65px;
+    padding: 9px 12px;
+}
+
+.workspace.analysis-mode #syntaxResult .syntax-validation-icon {
+    flex-shrink: 0;
+}
+
+.workspace.analysis-mode #syntaxResult .syntax-no-errors {
+    padding: 9px 12px;
+}
+
+/* AST report */
+
+.workspace.analysis-mode #astResult .ast-report {
+    gap: 10px;
+}
+
+.workspace.analysis-mode #astResult .ast-section {
+    min-width: 0;
+}
+
+.workspace.analysis-mode #astResult .ast-section-title {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.workspace.analysis-mode #astResult .ast-description {
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+
+.workspace.analysis-mode #astResult .ast-tree-container {
+    max-height: 27vh;
+    min-height: 110px;
+    padding: 9px;
+}
+
+.workspace.analysis-mode #astResult .ast-tree li {
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+
+.workspace.analysis-mode #astResult .ast-tree-node {
+    padding: 5px 8px;
+    gap: 7px;
+}
+
+.workspace.analysis-mode #astResult .ast-node-label {
+    font-size: 11px;
+}
+
+.workspace.analysis-mode #astResult .ast-node-type {
+    font-size: 9px;
+}
+
+.workspace.analysis-mode #astResult .ast-details-table {
+    font-size: 11px;
+}
+
+.workspace.analysis-mode #astResult .ast-details-table th,
+.workspace.analysis-mode #astResult .ast-details-table td {
+    padding: 5px 8px;
+}
+
+/* Display the five real AST statistics as compact table rows */
+
+.workspace.analysis-mode #astResult .ast-statistics-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border: 1px solid rgba(158, 125, 226, .3);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.workspace.analysis-mode #astResult .ast-stat-card {
+    min-height: 29px;
+    padding: 5px 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 0;
+    border-bottom: 1px solid rgba(158, 125, 226, .2);
+    border-radius: 0;
+}
+
+.workspace.analysis-mode #astResult .ast-stat-card:last-child {
+    border-bottom: 0;
+}
+
+.workspace.analysis-mode #astResult .ast-stat-card span {
+    font-size: 11px;
+}
+
+.workspace.analysis-mode #astResult .ast-stat-card strong {
+    font-size: 13px;
+}
+
+/* Back button */
+
+
+
+/* Desktop: retain two equal panels */
+
+@media (min-width: 801px) {
+    .workspace.analysis-mode .analysis-panels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Smaller screens */
+
+@media (max-width: 800px) {
+    .workspace.analysis-mode .analysis-panels {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .workspace.analysis-mode #astResult .ast-tree-container {
+        max-height: 400px;
+    }
+}
+
+
+/* =====================================================
+   AST REFERENCE TREE - CompileX
+   Preserves the existing page and panel layout.
+===================================================== */
+
+#astResult .ast-tree-container {
+    width: 100%;
+    max-height: 34vh;
+    min-height: 190px;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 14px 8px 18px;
+    background: rgba(5, 8, 43, 0.45);
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    border-radius: 12px;
+}
+
+#astResult .ast-tree,
+#astResult .ast-tree ul {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+#astResult .ast-tree {
+    min-width: max-content;
+}
+
+#astResult .ast-tree li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 19px 5px 0;
+    margin: 0;
+    border: 0;
+}
+
+#astResult .ast-tree li > ul {
+    position: relative;
+    padding-top: 19px;
+    margin: 0;
+}
+
+#astResult .ast-tree li > ul::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 19px;
+    border-left: 2px solid #e2e9ff;
+}
+
+#astResult .ast-tree li::before,
+#astResult .ast-tree li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 19px;
+    border-top: 2px solid #e2e9ff;
+}
+
+#astResult .ast-tree li::before {
+    right: 50%;
+}
+
+#astResult .ast-tree li::after {
+    left: 50%;
+    border-left: 2px solid #e2e9ff;
+}
+
+#astResult .ast-tree li:first-child::before,
+#astResult .ast-tree li:last-child::after {
+    border-top: 0;
+}
+
+#astResult .ast-tree li:only-child::before,
+#astResult .ast-tree li:only-child::after {
+    display: none;
+}
+
+#astResult .ast-tree > li {
+    padding-top: 0;
+}
+
+#astResult .ast-tree > li::before,
+#astResult .ast-tree > li::after {
+    display: none;
+}
+
+#astResult .ast-tree-node {
+    position: relative;
+    z-index: 1;
+    min-width: 105px;
+    max-width: 180px;
+    min-height: 39px;
+    padding: 8px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    border: 1px solid #478dff;
+    border-radius: 12px;
+    color: #ffffff;
+    background: linear-gradient(145deg, #1555c9, #07328f);
+    box-shadow:
+        0 0 7px rgba(48, 113, 255, 0.48),
+        inset 0 0 8px rgba(115, 168, 255, 0.12);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+#astResult .ast-tree-node.ast-program-node,
+#astResult .ast-tree-node.ast-expression-node {
+    border-color: #c36aff;
+    background: linear-gradient(145deg, #7b16d9, #4300a3);
+    box-shadow:
+        0 0 9px rgba(174, 70, 255, 0.55),
+        inset 0 0 8px rgba(226, 168, 255, 0.14);
+}
+
+#astResult .ast-tree-node.ast-function-node,
+#astResult .ast-tree-node.ast-declaration-node,
+#astResult .ast-tree-node.ast-call-node,
+#astResult .ast-tree-node.ast-return-node,
+#astResult .ast-tree-node.ast-identifier-node,
+#astResult .ast-tree-node.ast-other-node {
+    border-color: #438cff;
+    background: linear-gradient(145deg, #1555c9, #07328f);
+}
+
+#astResult .ast-tree-node:hover,
+#astResult .ast-tree-node.selected {
+    border-color: #ffffff;
+    box-shadow:
+        0 0 12px rgba(143, 110, 255, 0.85),
+        inset 0 0 9px rgba(255, 255, 255, 0.12);
+    transform: translateY(-1px);
+}
+
+#astResult .ast-tree-node .ast-node-dot,
+#astResult .ast-tree-node .ast-node-type {
+    display: none !important;
+}
+
+#astResult .ast-tree-node .ast-node-label {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#astResult .ast-empty {
+    color: #ffffff;
+    padding: 15px;
+}
+
+/* Reference-style six-column Node Details table */
+#astResult .ast-details-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid rgba(126, 105, 255, 0.45);
+    border-radius: 10px;
+}
+
+#astResult .ast-details-table {
+    width: 100%;
+    min-width: 520px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11px;
+}
+
+#astResult .ast-details-table th,
+#astResult .ast-details-table td {
+    width: 16.666%;
+    padding: 7px 8px;
+    border: 1px solid rgba(126, 105, 255, 0.30);
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+#astResult .ast-details-table thead th {
+    color: #ffffff;
+    background: rgba(35, 28, 104, 0.9);
+    font-weight: 700;
+    white-space: normal;
+}
+
+#astResult .ast-details-table tbody td {
+    color: #f0edff;
+    background: rgba(8, 13, 57, 0.65);
+}
+
+/* Five AST statistics in one horizontal row */
+#astResult .ast-statistics-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    overflow-x: auto;
+    border: 1px solid rgba(126, 105, 255, 0.42);
+    border-radius: 9px;
+}
+
+#astResult .ast-stat-card {
+    min-width: 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 4px;
+    border: 1px solid rgba(126, 105, 255, 0.28);
+    border-radius: 0;
+    background: rgba(8, 13, 57, 0.72);
+    text-align: center;
+}
+
+#astResult .ast-stat-card span {
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+#astResult .ast-stat-card strong {
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+@media (max-width: 800px) {
+    #astResult .ast-tree-container {
+        max-height: 400px;
+    }
+
+    #astResult .ast-statistics-grid {
+        grid-template-columns: repeat(5, minmax(90px, 1fr)) !important;
+    }
+}
+
+/* The editor navigation is intentionally absent. */
+#analysisWorkspace #backToEditorBtn {
+    display: none !important;
+}
+
+
+
+/* ===== PHASE 04 / 05 / 06 UI ===== */
+.px-report{display:flex;flex-direction:column;gap:10px;color:#e8e6ff;font-size:13px}
+.px-box{background:rgba(14,10,42,.85);border:1px solid #3b2a8f;border-radius:10px;padding:10px}
+.px-title{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-bottom:8px}
+.px-ico{width:26px;height:26px;border-radius:7px;background:#2a1a78;color:#38d5ff;display:grid;place-items:center;font-size:13px}
+.px-scroll{overflow-x:auto}
+.px-table{width:100%;border-collapse:collapse}
+.px-table th,.px-table td{text-align:left;padding:7px 8px;border-bottom:1px solid #2a2070}
+.px-table th{background:#1a1250}
+.px-pass{color:#22e07a}.px-fail{color:#ff5d73}
+.px-check{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#22e07a;color:#06231a;font-size:11px;font-weight:700;margin-right:8px;vertical-align:middle}
+.px-x{background:#ff5d73;color:#2b0710}
+.px-stats{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.px-expr{color:#a9a3d9}.px-expr b{color:#e8e6ff;font-weight:500}
+.px-good{display:flex;align-items:center;background:#0f3a2c;color:#22e07a;border:1px solid #1f8f5a;border-radius:8px;padding:8px 10px}
+.px-badbar{display:flex;align-items:center;background:#3a0f1c;color:#ff5d73;border:1px solid #8f1f3a;border-radius:8px;padding:8px 10px}
+.px-errors{color:#ffb3bf;font-size:12px;display:grid;gap:4px;padding:4px 2px}
+.px-code{font:13px/1.8 Consolas,"JetBrains Mono",monospace;background:#070520;border:1px solid #3b2a8f;border-radius:10px;padding:10px;overflow-x:auto}
+.px-line{display:flex;white-space:pre}
+.px-ln{display:inline-block;width:28px;color:#a9a3d9;flex:none}
+.px-n{color:#38d5ff}.px-s{color:#ffb340}
+.px-info{display:flex;align-items:center;gap:8px;background:#14206a;border:1px solid #2f58d8;border-radius:8px;padding:8px 10px;margin-top:10px}
+.px-i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#3b82f6;color:#fff;font-size:11px;font-weight:700}
+
+/* PHASES 03-06 - SAME CONTENT PADDING AS PHASES 01-02 */
+.phase:has(#astResult) > .phase-content,
+.phase:has(#symbolResult) > .phase-content,
+.phase:has(#semanticResult) > .phase-content,
+.phase:has(#intermediateResult) > .phase-content {
+    padding: 0 10px 10px 10px !important;
+}
+
+/* PHASES 03-06 - SAME RESULT BOX PADDING AS PHASES 01-02 */
+#astResult.phase-result,
+#symbolResult.phase-result,
+#semanticResult.phase-result,
+#intermediateResult.phase-result {
+    padding: 10px !important;
+    box-sizing: border-box !important;
+}
+
+/* COMPILEX - CONSISTENT SIX PHASE HEADINGS AND STATUS */
+.phase-heading {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.phase-heading strong {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.35;
+}
+
+.phase-heading small {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border: 1px solid rgba(40, 235, 133, .42);
+    border-radius: 20px;
+    background: rgba(22, 190, 100, .15);
+    color: #43ed91;
+    font-size: 9px;
+    font-weight: 750;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.phase-heading small.status-success {
+    color: #43ed91 !important;
+    border-color: rgba(40, 235, 133, .42);
+    background: rgba(22, 190, 100, .15);
+}
+
+.phase-heading small.status-error {
+    color: var(--red) !important;
+    border-color: rgba(255, 80, 100, .42);
+    background: rgba(255, 60, 80, .12);
+}
+
+.phase-heading small.status-pending {
+    color: #d3c9eb !important;
+    border-color: rgba(211, 201, 235, .25);
+    background: rgba(211, 201, 235, .07);
+}
+
+.phase-status-icon {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.phase-status-text {
+    display: inline-block;
+}
+/* COMPILEX AST - EXPANDABLE HIERARCHICAL NODE VIEW */
+#astResult details.ast-tree-branch {
+    margin: 2px 0;
+}
+
+#astResult details.ast-tree-branch > summary.ast-tree-summary {
+    display: list-item;
+    cursor: pointer;
+    list-style-position: outside;
+    color: #cbb9ff;
+}
+
+#astResult details.ast-tree-branch > summary.ast-tree-summary::marker {
+    color: #b995ff;
+    font-size: 11px;
+}
+
+#astResult details.ast-tree-branch > ul {
+    margin-left: 14px;
+    padding-left: 15px;
+}
+
+#astResult .ast-tree-node .ast-node-dot {
+    display: inline-flex !important;
+    width: auto;
+    height: auto;
+    min-width: 18px;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: rgba(169, 138, 255, .18);
+    color: #d8c5ff;
+    box-shadow: none;
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+#astResult .ast-root-node .ast-node-dot {
+    color: #43ed91;
+    background: rgba(67, 237, 145, .14);
+}
+
+#astResult .ast-tree-node .ast-node-type {
+    display: inline-block !important;
+    color: #cbb9ff;
+    font-size: 9px;
+    font-weight: 500;
+}
+
+#astResult .ast-tree-node:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+
+/* COMPILEX PHASE 03 - AST TABLE REPORT */
+#astResult .ast-report {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
+}
+
+#astResult .ast-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#astResult .ast-table-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #e9ddff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#astResult .ast-total-count {
+    color: #55dff2;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#astResult .ast-total-count strong {
+    color: #ffffff;
+    margin-left: 4px;
+}
+
+#astResult .ast-node-table-wrap {
+    width: 100%;
+    max-height: 38vh;
+    min-height: 100px;
+    overflow: auto;
+    border: 1px solid rgba(151, 119, 225, .38);
+    border-radius: 8px;
+    background: rgba(10, 8, 30, .72);
+}
+
+#astResult .ast-node-table {
+    width: 100%;
+    min-width: 360px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 11px;
+}
+
+#astResult .ast-node-table th,
+#astResult .ast-node-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(151, 119, 225, .18);
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#astResult .ast-node-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    color: #d9c5ff;
+    background: #21163f;
+    font-weight: 700;
+}
+
+#astResult .ast-node-table th:first-child,
+#astResult .ast-node-table td:first-child {
+    width: 54px;
+    text-align: center;
+    color: #63ddec;
+}
+
+#astResult .ast-node-table th:nth-child(2),
+#astResult .ast-node-table td:nth-child(2) {
+    width: 48%;
+}
+
+#astResult .ast-node-table td {
+    color: #f0eaff;
+    background: rgba(16, 12, 42, .68);
+}
+
+#astResult .ast-node-table tbody tr {
+    cursor: pointer;
+    outline: none;
+}
+
+#astResult .ast-node-table tbody tr:hover td {
+    background: rgba(111, 76, 183, .25);
+}
+
+#astResult .ast-node-table tbody tr.selected td {
+    color: #ffffff;
+    background: rgba(105, 71, 178, .48);
+    border-top: 1px solid rgba(174, 139, 255, .75);
+    border-bottom: 1px solid rgba(174, 139, 255, .75);
+}
+
+#astResult .ast-node-table tbody tr:focus-visible td {
+    outline: 1px solid #55dff2;
+    outline-offset: -2px;
+}
+
+#astResult .ast-selected-section {
+    min-width: 0;
+}
+
+#astResult .ast-selected-section .ast-section-title {
+    margin: 0 0 8px;
+    color: #e9ddff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#astResult .ast-properties-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    padding: 10px;
+    border: 1px solid rgba(151, 119, 225, .30);
+    border-radius: 8px;
+    background: rgba(10, 8, 30, .62);
+}
+
+#astResult .ast-property {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px 8px;
+    border: 1px solid rgba(151, 119, 225, .16);
+    border-radius: 6px;
+    background: rgba(38, 26, 70, .35);
+}
+
+#astResult .ast-property span {
+    color: #bda8ed;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+#astResult .ast-property strong {
+    color: #f4efff;
+    font-size: 10px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#astResult .ast-statistics-disclosure {
+    border: 1px solid rgba(151, 119, 225, .35);
+    border-radius: 8px;
+    background: rgba(20, 14, 46, .65);
+    overflow: hidden;
+}
+
+#astResult .ast-statistics-disclosure > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    color: #d9c5ff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style-position: inside;
+}
+
+#astResult .ast-statistics-disclosure > summary:hover {
+    background: rgba(105, 71, 178, .18);
+}
+
+#astResult .ast-statistics-disclosure[open] > summary {
+    border-bottom: 1px solid rgba(151, 119, 225, .25);
+}
+
+#astResult .ast-statistics-disclosure .ast-statistics-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    padding: 9px;
+}
+
+#astResult .ast-statistics-disclosure .ast-stat-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 5px;
+    border: 1px solid rgba(151, 119, 225, .20);
+    border-radius: 6px;
+    background: rgba(42, 29, 78, .42);
+    text-align: center;
+}
+
+#astResult .ast-statistics-disclosure .ast-stat-card span {
+    color: #c6b5e8;
+    font-size: 9px;
+    overflow-wrap: anywhere;
+}
+
+#astResult .ast-statistics-disclosure .ast-stat-card strong {
+    color: #55dff2;
+    font-size: 15px;
+}
+
+@media (max-width: 520px) {
+    #astResult .ast-properties-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #astResult .ast-statistics-disclosure .ast-statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* END COMPILEX PHASE 03 - AST TABLE REPORT */
+
+/* COMPILEX PHASE 03 - COMPACT AST LAYOUT */
+#astResult .ast-report {
+    gap: 6px !important;
+}
+
+#astResult .ast-node-table-wrap {
+    max-height: 180px !important;
+    min-height: 70px !important;
+}
+
+#astResult .ast-node-table th,
+#astResult .ast-node-table td {
+    padding: 4px 7px !important;
+}
+
+#astResult .ast-selected-section .ast-section-title {
+    margin: 0 0 4px !important;
+}
+
+#astResult .ast-properties-grid {
+    gap: 4px !important;
+    padding: 6px !important;
+}
+
+#astResult .ast-property {
+    gap: 2px !important;
+    padding: 4px 6px !important;
+}
+
+#astResult .ast-statistics-disclosure > summary {
+    padding: 6px 8px !important;
+}
+
+#astResult .ast-statistics-disclosure .ast-statistics-grid {
+    gap: 4px !important;
+    padding: 6px !important;
+}
+
+#astResult .ast-statistics-disclosure .ast-stat-card {
+    gap: 3px !important;
+    padding: 5px 4px !important;
+}
+/* END COMPACT AST LAYOUT */
+
+
+/* PHASE 03 - ONE CONTINUOUS AST RESULT PANEL */
+#astResult.phase-result {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    padding: 9px !important;
+    box-sizing: border-box !important;
+}
+
+/* Keep all AST content inside the same result panel */
+.phase:has(#astResult) > .phase-content > p {
+    display: none !important;
+}
+
+#astResult .ast-report {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+}
+
+/* Compact AST table */
+#astResult .ast-node-table-wrap {
+    width: 100% !important;
+    max-height: 195px !important;
+    min-height: 0 !important;
+    overflow: auto !important;
+}
+
+#astResult .ast-node-table th,
+#astResult .ast-node-table td {
+    padding: 5px 8px !important;
+}
+
+/* Keep selected-node information compact */
+#astResult .ast-properties-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    padding: 7px !important;
+}
+
+#astResult .ast-property {
+    gap: 2px !important;
+    padding: 5px 6px !important;
+}
+
+/* Compact statistics inside the same panel */
+#astResult .ast-statistics-disclosure > summary {
+    padding: 7px 9px !important;
+}
+
+#astResult .ast-statistics-disclosure .ast-statistics-grid {
+    gap: 5px !important;
+    padding: 7px !important;
+}
+
+#astResult .ast-statistics-disclosure .ast-stat-card {
+    gap: 3px !important;
+    padding: 5px 4px !important;
+}
+
+/* Match Lexical Analysis phase content alignment */
+.phase:has(#astResult) > .phase-content {
+    padding: 0 10px 10px 10px !important;
+}
+
+.phase:has(#astResult) .phase-heading {
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+@media (max-width: 520px) {
+    #astResult .ast-properties-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .phase:has(#astResult) > .phase-content {
+        padding: 0 9px 10px 9px !important;
+    }
+}
+/* END PHASE 03 ONE PANEL */
+
+
+
+
+/* =========================================================
+   COMPILEX - CONSISTENT TABLE WORD-WRAP FIX
+   Preserve existing colors, layout and report dimensions.
+   ========================================================= */
+
+/* Allow report tables to scroll horizontally when necessary */
+.phase-result .lexical-table-wrap,
+.phase-result .syntax-table-wrap,
+.phase-result .syntax-trace-table-wrap,
+.phase-result .ast-node-table-wrap,
+.phase-result .ast-details-table-wrap,
+.phase-result .px-scroll {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+/* Common formatting for every phase report table */
+.phase-result table th,
+.phase-result table td {
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    vertical-align: middle;
+}
+
+/* Let columns use the width their content requires */
+.phase-result table {
+    table-layout: auto !important;
+    width: max-content;
+    min-width: 100%;
+}
+
+/* Phase 01 - Lexical Analysis */
+#lexicalResult .lexical-token-table {
+    width: max-content !important;
+    min-width: max(100%, 620px) !important;
+    table-layout: auto !important;
+}
+
+/* Phase 02 - Syntax Analysis */
+#syntaxResult .syntax-table {
+    width: max-content !important;
+    min-width: max(100%, 560px) !important;
+    table-layout: auto !important;
+}
+
+#syntaxResult .syntax-trace-table {
+    width: max-content !important;
+    min-width: max(100%, 700px) !important;
+    table-layout: auto !important;
+}
+
+/* Phase 03 - Abstract Syntax Tree */
+#astResult .ast-node-table {
+    width: max-content !important;
+    min-width: max(100%, 560px) !important;
+    table-layout: auto !important;
+}
+
+#astResult .ast-node-table th,
+#astResult .ast-node-table td {
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+
+#astResult .ast-details-table {
+    width: max-content !important;
+    min-width: max(100%, 760px) !important;
+    table-layout: auto !important;
+}
+
+#astResult .ast-details-table th,
+#astResult .ast-details-table td {
+    width: auto !important;
+}
+
+/* Phases 04 and 05 - Symbol Table and Semantic Checking */
+.phase-result .px-scroll .px-table {
+    width: max-content !important;
+    min-width: max(100%, 560px) !important;
+    table-layout: auto !important;
+}
+
+/* Keep table headings and values consistently aligned */
+.phase-result table th,
+.phase-result table td {
+    text-align: left;
+}
+
+/* END COMPILEX TABLE WORD-WRAP FIX */
+
+
+/* Hide icons beside the six compilation phase headers only */
+.phase-list > details.phase > summary > .phase-icon,
+#analysisWorkspace details.phase > summary > .phase-icon {
+    display: none !important;
+}
+/* END PHASE HEADER ICON REMOVAL */
+
+
+/* =========================================================
+   COMPILEX - FIT FULL TABLE INSIDE REPORT PANEL
+   Override previous horizontal scrolling table rules.
+   ========================================================= */
+
+/* Keep all report table wrappers inside their panels */
+.phase-result .lexical-table-wrap,
+.phase-result .syntax-table-wrap,
+.phase-result .syntax-trace-table-wrap,
+.phase-result .ast-node-table-wrap,
+.phase-result .ast-details-table-wrap,
+.phase-result .px-scroll {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+}
+
+/* General table sizing for all phases */
+.phase-result table {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+}
+
+/* Wrap text at spaces, never split words */
+.phase-result table th,
+.phase-result table td {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: manual;
+    text-overflow: clip !important;
+}
+
+/* Phase 01 - Lexical Analysis */
+#lexicalResult .lexical-token-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+}
+
+/* Phase 02 - Syntax Analysis */
+#syntaxResult .syntax-table,
+#syntaxResult .syntax-trace-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+}
+
+/* Phase 03 - Abstract Syntax Tree */
+#astResult .ast-node-table,
+#astResult .ast-details-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+}
+
+#astResult .ast-node-table th,
+#astResult .ast-node-table td,
+#astResult .ast-details-table th,
+#astResult .ast-details-table td {
+    width: auto !important;
+    overflow: visible !important;
+}
+
+/* Phases 04 and 05 - Symbol Table and Semantic Analysis */
+.phase-result .px-scroll .px-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+}
+
+/* END FULL TABLE FIT FIX */
+
+/* =========================================================
+   COMPILEX - PHASE 03, 04, 05 TABLE COLUMN DISTRIBUTION
+   ========================================================= */
+
+/* PHASE 03 - AST NODE TABLE */
+#astResult .ast-node-table-wrap {
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+}
+
+#astResult .ast-node-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+}
+
+#astResult .ast-node-table th:first-child,
+#astResult .ast-node-table td:first-child {
+    width: 12% !important;
+}
+
+#astResult .ast-node-table th:nth-child(2),
+#astResult .ast-node-table td:nth-child(2) {
+    width: 33% !important;
+}
+
+#astResult .ast-node-table th:nth-child(3),
+#astResult .ast-node-table td:nth-child(3) {
+    width: 55% !important;
+}
+
+#astResult .ast-node-table th,
+#astResult .ast-node-table td {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    text-overflow: clip !important;
+    overflow: visible !important;
+    vertical-align: top !important;
+}
+
+/* PHASE 04 - SYMBOL TABLE */
+#symbolTableResult .px-scroll,
+#symbolResult .px-scroll,
+#symbolTable .px-scroll,
+.phase-result .px-report .px-scroll {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.phase-result .px-report .px-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+}
+
+/* Name */
+.phase-result .px-report .px-table th:nth-child(1),
+.phase-result .px-report .px-table td:nth-child(1) {
+    width: 23% !important;
+}
+
+/* Type */
+.phase-result .px-report .px-table th:nth-child(2),
+.phase-result .px-report .px-table td:nth-child(2) {
+    width: 15% !important;
+}
+
+/* Scope */
+.phase-result .px-report .px-table th:nth-child(3),
+.phase-result .px-report .px-table td:nth-child(3) {
+    width: 15% !important;
+}
+
+/* Value / Info */
+.phase-result .px-report .px-table th:nth-child(4),
+.phase-result .px-report .px-table td:nth-child(4) {
+    width: 47% !important;
+}
+
+.phase-result .px-report .px-table th,
+.phase-result .px-report .px-table td {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    vertical-align: top !important;
+    text-overflow: clip !important;
+}
+
+/* PHASE 05 - SEMANTIC CHECKING TABLE */
+#semanticResult .px-table th:nth-child(1),
+#semanticResult .px-table td:nth-child(1) {
+    width: 55% !important;
+}
+
+#semanticResult .px-table th:nth-child(2),
+#semanticResult .px-table td:nth-child(2) {
+    width: 25% !important;
+}
+
+#semanticResult .px-table th:nth-child(3),
+#semanticResult .px-table td:nth-child(3) {
+    width: 20% !important;
+}
+
+/* PHASE 03 - SELECTED NODE DETAILS */
+#astResult .ast-details-table-wrap {
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+}
+
+#astResult .ast-details-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
+}
+
+#astResult .ast-details-table th {
+    width: 30% !important;
+}
+
+#astResult .ast-details-table td {
+    width: 70% !important;
+}
+
+#astResult .ast-details-table th,
+#astResult .ast-details-table td {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    vertical-align: top !important;
+}
+
+/* END PHASE 03-05 TABLE COLUMN FIX */
+
+/* PHASE 04 ONLY - Remove inner horizontal scrolling */
+#symbolResult .px-scroll {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+}
+
+#symbolResult .px-scroll .px-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+}
+
+/* Give short columns less space and Value / Info more space */
+#symbolResult .px-table th:nth-child(1),
+#symbolResult .px-table td:nth-child(1) {
+    width: 18% !important;
+}
+
+#symbolResult .px-table th:nth-child(2),
+#symbolResult .px-table td:nth-child(2) {
+    width: 14% !important;
+}
+
+#symbolResult .px-table th:nth-child(3),
+#symbolResult .px-table td:nth-child(3) {
+    width: 21% !important;
+}
+
+#symbolResult .px-table th:nth-child(4),
+#symbolResult .px-table td:nth-child(4) {
+    width: 47% !important;
+}
+
+#symbolResult .px-table th,
+#symbolResult .px-table td {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: anywhere !important;
+    text-overflow: clip !important;
+    overflow: visible !important;
+    vertical-align: top !important;
+}
+
+/* PHASES 05-06 - MATCH INNER SPACING OF PHASES 01-04 */
+.phase:has(#optimizationResult) > .phase-content,
+.phase:has(#codeGenerationResult) > .phase-content {
+    padding: 0 10px 10px 10px !important;
+}
+
+#optimizationResult.phase-result,
+#codeGenerationResult.phase-result {
+    padding: 10px !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 520px) {
+    .phase:has(#optimizationResult) > .phase-content,
+    .phase:has(#codeGenerationResult) > .phase-content {
+        padding: 0 9px 10px 9px !important;
+    }
+}
+
+/* PHASE 05 - UNIFY SEMANTIC ANALYSIS AND SYMBOL TABLE */
+.phase:has(#semanticResult) > .phase-content {
+    padding: 10px !important;
+    border: 1px solid rgba(158, 125, 226, 0.20) !important;
+    border-radius: 7px !important;
+    background: rgba(14, 12, 47, 0.72) !important;
+    box-sizing: border-box !important;
+}
+
+#semanticResult.phase-result,
+#symbolResult.phase-result {
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+#semanticResult.phase-result {
+    padding: 0 0 10px !important;
+    margin-bottom: 10px !important;
+    border-bottom: 1px solid rgba(158, 125, 226, 0.20) !important;
+}
+
+#symbolResult.phase-result {
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+
+/* PHASE 05 - REMOVE DUPLICATE SYMBOL TABLE LABEL AND STATUS */
+#semanticResult + p,
+#symbolStatus {
+    display: none !important;
+}
+
+/* REDUCE SPACE BEFORE THE SYMBOL TABLE CARD */
+#semanticResult.phase-result {
+    margin-bottom: 4px !important;
+    padding-bottom: 8px !important;
+}
+
+#symbolResult.phase-result {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+
+/* FINAL PHASE 05-06 SPACING - MATCH PHASES 01-04 */
+.phase:has(#optimizationResult) > .phase-content,
+.phase:has(#codeGenerationResult) > .phase-content {
+    padding: 0 10px 10px 10px !important;
+    box-sizing: border-box !important;
+}
+
+#optimizationResult.phase-result,
+#codeGenerationResult.phase-result {
+    padding: 10px !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 520px) {
+    .phase:has(#optimizationResult) > .phase-content,
+    .phase:has(#codeGenerationResult) > .phase-content {
+        padding: 0 9px 10px 9px !important;
+    }
+}
+
+/* HIDE AST STATUS TEXT - KEEP AST FUNCTIONALITY */
+#astStatus {
+    display: none !important;
+}
+
+/* PHASES 04-06 - REMOVE INDIVIDUAL RESULT BOX SCROLLING */
+#intermediateResult.phase-result,
+#optimizationResult.phase-result,
+#codeGenerationResult.phase-result {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+}
+
+
+/* Match program output typography with Monaco editor */
+.output-content {
+    font-size: 14px;
+}
+
+.output-content .output-program {
+    font-family: "Consolas", monospace;
+    font-size: 14px;
+}
+/* =====================================================
+   FINAL TABLE LAYOUT FIX - ALL COMPILATION REPORTS
+   ===================================================== */
+
+/* Keep every report table inside its available panel */
+#lexicalResult .lexical-table-wrap,
+#syntaxResult .syntax-trace-table-wrap,
+#syntaxResult .syntax-table-wrap,
+#astResult .ast-node-table-wrap,
+#astResult .ast-details-table-wrap,
+#symbolResult .px-scroll,
+#semanticResult .px-scroll {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+    box-sizing: border-box !important;
+}
+
+/* Shared table structure */
+#lexicalResult .lexical-token-table,
+#syntaxResult .syntax-trace-table,
+#syntaxResult .syntax-table,
+#astResult .ast-node-table,
+#astResult .ast-details-table,
+#symbolResult .px-table,
+#semanticResult .px-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    box-sizing: border-box !important;
+}
+
+/* Shared cell formatting */
+#lexicalResult .lexical-token-table th,
+#lexicalResult .lexical-token-table td,
+#syntaxResult .syntax-trace-table th,
+#syntaxResult .syntax-trace-table td,
+#syntaxResult .syntax-table th,
+#syntaxResult .syntax-table td,
+#astResult .ast-node-table th,
+#astResult .ast-node-table td,
+#astResult .ast-details-table th,
+#astResult .ast-details-table td,
+#symbolResult .px-table th,
+#symbolResult .px-table td,
+#semanticResult .px-table th,
+#semanticResult .px-table td {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    padding: 7px 8px !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    hyphens: manual !important;
+    text-overflow: clip !important;
+    vertical-align: top !important;
+}
+
+/* Phase 1 - Lexical Analysis: 5 columns */
+#lexicalResult .lexical-token-table th:nth-child(1),
+#lexicalResult .lexical-token-table td:nth-child(1) { width: 7% !important; }
+
+#lexicalResult .lexical-token-table th:nth-child(2),
+#lexicalResult .lexical-token-table td:nth-child(2) { width: 22% !important; }
+
+#lexicalResult .lexical-token-table th:nth-child(3),
+#lexicalResult .lexical-token-table td:nth-child(3) { width: 37% !important; }
+
+#lexicalResult .lexical-token-table th:nth-child(4),
+#lexicalResult .lexical-token-table td:nth-child(4) { width: 16% !important; }
+
+#lexicalResult .lexical-token-table th:nth-child(5),
+#lexicalResult .lexical-token-table td:nth-child(5) { width: 18% !important; }
+
+/* Phase 2 - Syntax Analysis: parser trace */
+#syntaxResult .syntax-trace-table th:nth-child(1),
+#syntaxResult .syntax-trace-table td:nth-child(1) { width: 9% !important; }
+
+#syntaxResult .syntax-trace-table th:nth-child(2),
+#syntaxResult .syntax-trace-table td:nth-child(2) { width: 34% !important; }
+
+#syntaxResult .syntax-trace-table th:nth-child(3),
+#syntaxResult .syntax-trace-table td:nth-child(3) { width: 42% !important; }
+
+#syntaxResult .syntax-trace-table th:nth-child(4),
+#syntaxResult .syntax-trace-table td:nth-child(4) { width: 15% !important; }
+
+/* Phase 2 - Syntax Analysis: error report */
+#syntaxResult .syntax-table th:nth-child(1),
+#syntaxResult .syntax-table td:nth-child(1) { width: 8% !important; }
+
+#syntaxResult .syntax-table th:nth-child(2),
+#syntaxResult .syntax-table td:nth-child(2) { width: 48% !important; }
+
+#syntaxResult .syntax-table th:nth-child(3),
+#syntaxResult .syntax-table td:nth-child(3) { width: 20% !important; }
+
+#syntaxResult .syntax-table th:nth-child(4),
+#syntaxResult .syntax-table td:nth-child(4) { width: 12% !important; }
+
+#syntaxResult .syntax-table th:nth-child(5),
+#syntaxResult .syntax-table td:nth-child(5) { width: 12% !important; }
+
+/* Phase 3 - AST Node Table */
+#astResult .ast-node-table th:nth-child(1),
+#astResult .ast-node-table td:nth-child(1) { width: 12% !important; }
+
+#astResult .ast-node-table th:nth-child(2),
+#astResult .ast-node-table td:nth-child(2) { width: 33% !important; }
+
+#astResult .ast-node-table th:nth-child(3),
+#astResult .ast-node-table td:nth-child(3) { width: 55% !important; }
+
+/* Phase 3 - Selected AST Node Details */
+#astResult .ast-details-table th { width: 30% !important; }
+#astResult .ast-details-table td { width: 70% !important; }
+
+/* Phase 4 - Symbol Table */
+#symbolResult .px-table th:nth-child(1),
+#symbolResult .px-table td:nth-child(1) { width: 20% !important; }
+
+#symbolResult .px-table th:nth-child(2),
+#symbolResult .px-table td:nth-child(2) { width: 16% !important; }
+
+#symbolResult .px-table th:nth-child(3),
+#symbolResult .px-table td:nth-child(3) { width: 20% !important; }
+
+#symbolResult .px-table th:nth-child(4),
+#symbolResult .px-table td:nth-child(4) { width: 44% !important; }
+
+/* Phase 5 - Semantic Checking Report */
+#semanticResult .px-table th:nth-child(1),
+#semanticResult .px-table td:nth-child(1) { width: 58% !important; }
+
+#semanticResult .px-table th:nth-child(2),
+#semanticResult .px-table td:nth-child(2) { width: 24% !important; }
+
+#semanticResult .px-table th:nth-child(3),
+#semanticResult .px-table td:nth-child(3) { width: 18% !important; }
+
+/* Keep headings and values consistently aligned */
+#lexicalResult .lexical-token-table th,
+#syntaxResult .syntax-trace-table th,
+#syntaxResult .syntax-table th,
+#astResult .ast-node-table th,
+#astResult .ast-details-table th,
+#symbolResult .px-table th,
+#semanticResult .px-table th {
+    text-align: left !important;
+    vertical-align: middle !important;
+}
+
+/* END FINAL TABLE LAYOUT FIX */
+
+/* FINAL AST SELECTED-NODE PROPERTY WRAPPING */
+#astResult .ast-properties-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+#astResult .ast-property {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+#astResult .ast-property span,
+#astResult .ast-property strong {
+    max-width: 100% !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    hyphens: manual !important;
+    box-sizing: border-box !important;
+}
+
+/* END AST PROPERTY WRAPPING */

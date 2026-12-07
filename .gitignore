@@ -23,3 +23,6 @@ coverage/
 # Backup files
 *.bak
 *.bak-*
+
+# Generated analysis files
+analysis-sample.json

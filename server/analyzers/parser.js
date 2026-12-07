@@ -33,6 +33,75 @@ class Parser {
         this.language = language;
         this.position = 0;
         this.errors = [];
+        this.trace = [];
+        this.traceLimit = 3000;
+        this.traceTruncated = false;
+
+        const parserRules = Object.getOwnPropertyNames(Parser.prototype)
+            .filter(name => name === "parse" || /^parse[A-Z]/.test(name));
+
+        for (const ruleName of parserRules) {
+            const original = this[ruleName];
+
+            this[ruleName] = (...args) => {
+                const startToken = this.current();
+                this.addTrace("ENTER RULE", ruleName, startToken, `Starting ${ruleName}.`);
+
+                try {
+                    const result = original.apply(this, args);
+                    const resultDetail =
+                        result === undefined ? "Completed." :
+                        result === null ? "Returned null." :
+                        Array.isArray(result) ? `Returned ${result.length} item(s).` :
+                        result && typeof result === "object"
+                            ? result.type
+                                ? `Created ${result.type}.`
+                                : `Returned object with ${Object.keys(result).length} field(s).`
+                            : typeof result === "string"
+                                ? `Returned "${result}".`
+                                : `Returned ${String(result)}.`;
+
+                    this.addTrace(
+                        "EXIT RULE",
+                        ruleName,
+                        this.current(),
+                        resultDetail
+                    );
+                    return result;
+                } catch (error) {
+                    this.addTrace("RULE ERROR", ruleName, this.current(), error.message);
+                    throw error;
+                }
+            };
+        }
+    }
+
+    addTrace(action, rule, token = this.current(), detail = "") {
+        if (this.trace.length >= this.traceLimit) {
+            if (!this.traceTruncated) {
+                this.traceTruncated = true;
+                this.trace[this.traceLimit - 1] = {
+                    step: this.traceLimit,
+                    action: "TRACE LIMIT",
+                    rule: "Parser",
+                    token: "",
+                    line: token.line || 1,
+                    column: token.column || 1,
+                    detail: "Trace limited to 3000 entries."
+                };
+            }
+            return;
+        }
+
+        this.trace.push({
+            step: this.trace.length + 1,
+            action,
+            rule,
+            token: String(token.value ?? token.lexeme ?? "EOF"),
+            line: token.line || 1,
+            column: token.column || 1,
+            detail: String(detail || "")
+        });
     }
 
     current() {
@@ -63,6 +132,10 @@ class Parser {
     }
 
     advance() {
+        const token = this.current();
+
+        this.addTrace("CONSUME TOKEN", "advance", token);
+
         if (this.position < this.tokens.length) {
             this.position++;
         }
@@ -78,14 +151,22 @@ class Parser {
     }
 
     expect(value, message) {
-        if (this.match(value)) return true;
+        const token = this.current();
 
+        if (this.match(value)) {
+            this.addTrace("MATCH EXPECTED", "expect", token, `Matched '${value}'.`);
+            return true;
+        }
+
+        this.addTrace("EXPECTED TOKEN", "expect", token, `Expected '${value}'.`);
         this.error(message || `Expected '${value}'.`);
         return false;
     }
 
     error(message) {
         const token = this.current();
+
+        this.addTrace("SYNTAX ERROR", "error", token, message);
 
         this.errors.push({
             message,
@@ -101,6 +182,11 @@ class Parser {
 
 
 isTypeStart() {
+    if (
+        this.at("struct") &&
+        this.tokens[this.position + 1]?.type === "IDENTIFIER"
+    ) return true;
+
     if (TYPES.has(this.value())) return true;
 
     if (MODIFIERS.has(this.value())) return true;
@@ -162,6 +248,10 @@ isTypeStart() {
     updateAbstractClasses(declarations);
     updateVirtualDispatch(declarations);
 }
+        if (declarations.length === 0 && this.errors.length === 0) {
+            this.error("Empty source file: expected at least one declaration.");
+        }
+
         return {
             success: this.errors.length === 0,
             ast: {
@@ -170,7 +260,10 @@ isTypeStart() {
                 declarations
             },
             errors: this.errors,
-            totalErrors: this.errors.length
+            totalErrors: this.errors.length,
+            trace: this.trace,
+            traceTruncated: this.traceTruncated,
+            traceLimit: this.traceLimit
         };
     }
 
@@ -229,7 +322,16 @@ isTypeStart() {
             parts.push(this.advance().value);
         }
 
-        if (this.type() === "IDENTIFIER" || TYPES.has(this.value())) {
+        if (this.match("struct")) {
+            parts.push("struct");
+
+            if (this.isIdentifier()) {
+                parts.push(this.advance().value);
+            } else {
+                this.error("Expected struct name.");
+                parts.push("unknown");
+            }
+        } else if (this.type() === "IDENTIFIER" || TYPES.has(this.value())) {
             parts.push(this.advance().value);
         } else {
             this.error("Expected a data type.");
@@ -258,6 +360,8 @@ isTypeStart() {
     }
 
 parseFunction(returnType, name, modifiers = []) {
+    const functionToken = this.previous();
+
     this.expect("(", "Expected '(' after function name.");
 
     const parameters = [];
@@ -270,15 +374,19 @@ parseFunction(returnType, name, modifiers = []) {
 
         const parameterType = this.parseDataType();
         let parameterName = "parameter";
+        let parameterToken = null;
 
         if (this.isIdentifier()) {
-            parameterName = this.advance().value;
+            parameterToken = this.advance();
+            parameterName = parameterToken.value;
         }
 
         parameters.push({
             type: "Parameter",
             dataType: parameterType,
-            name: parameterName
+            name: parameterName,
+            line: parameterToken?.line ?? null,
+            column: parameterToken?.column ?? null
         });
 
         if (!this.match(",")) break;
@@ -303,6 +411,8 @@ parseFunction(returnType, name, modifiers = []) {
             return {
                 type: "FunctionDeclaration",
                 name,
+                line: functionToken?.line ?? null,
+                column: functionToken?.column ?? null,
                 returnType,
                 parameters,
                 modifiers,
@@ -316,6 +426,8 @@ parseFunction(returnType, name, modifiers = []) {
         return {
             type: "FunctionDeclaration",
             name,
+                line: functionToken?.line ?? null,
+                column: functionToken?.column ?? null,
             returnType,
             parameters,
             modifiers,
@@ -328,6 +440,8 @@ parseFunction(returnType, name, modifiers = []) {
         return {
             type: "FunctionDeclaration",
             name,
+                line: functionToken?.line ?? null,
+                column: functionToken?.column ?? null,
             returnType,
             parameters,
             modifiers,
@@ -341,6 +455,8 @@ const body = this.parseBlock();
 return {
     type: "FunctionDeclaration",
     name,
+                line: functionToken?.line ?? null,
+                column: functionToken?.column ?? null,
     returnType,
     parameters,
     modifiers,
@@ -870,6 +986,8 @@ return {
 
 
 parseConstructor(name) {
+    const constructorToken = this.previous();
+
     this.expect("(", "Expected '(' after constructor name.");
 
     const parameters = [];
@@ -877,15 +995,19 @@ parseConstructor(name) {
     while (!this.at(")") && this.type() !== "EOF") {
         const parameterType = this.parseDataType();
         let parameterName = "parameter";
+        let parameterToken = null;
 
         if (this.isIdentifier()) {
-            parameterName = this.advance().value;
+            parameterToken = this.advance();
+            parameterName = parameterToken.value;
         }
 
         parameters.push({
             type: "Parameter",
             dataType: parameterType,
-            name: parameterName
+            name: parameterName,
+            line: parameterToken?.line ?? null,
+            column: parameterToken?.column ?? null
         });
 
         if (!this.match(",")) break;
@@ -898,6 +1020,8 @@ parseConstructor(name) {
     return {
         type: "ConstructorDeclaration",
         name,
+        line: constructorToken?.line ?? null,
+        column: constructorToken?.column ?? null,
         parameters,
         body
     };
@@ -1023,12 +1147,15 @@ parseExpression(minPrecedence = 1) {
 
     parseUnary() {
         if (this.match("!", "~", "+", "-", "++", "--", "*", "&")) {
-            const operator = this.previous().value;
+            const operatorToken = this.previous();
+            const operator = operatorToken.value;
 
             return {
                 type: "UnaryExpression",
                 operator,
-                argument: this.parseUnary()
+                argument: this.parseUnary(),
+                line: operatorToken.line ?? null,
+                column: operatorToken.column ?? null
             };
         }
 
@@ -1210,6 +1337,7 @@ if (
     }
 
     synchronize() {
+        this.addTrace("ERROR RECOVERY", "synchronize", this.current());
         while (this.type() !== "EOF") {
             if (this.previous()?.value === ";") return;
 
@@ -1612,3 +1740,5 @@ function parseSyntax(tokens, language) {
 }
 
 module.exports = { parseSyntax };
+
+

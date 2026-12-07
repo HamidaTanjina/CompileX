@@ -64,6 +64,7 @@ function generateSymbolTable(ast) {
                     scope: scope.id,
                     scopeName: scope.name
                 });
+                            return;
             } else {
                 scopeDeclarations.set(name, {
                     line: symbol.line,
@@ -85,7 +86,8 @@ function generateSymbolTable(ast) {
                 scope,
                 {
                     line: declaration.line,
-                    column: declaration.column
+                    column: declaration.column,
+                    arraySize: declaration.arraySize ?? null
                 }
             );
         }
@@ -104,7 +106,9 @@ function generateSymbolTable(ast) {
             "Function",
             parentScope,
             {
-                parameterCount: (node.parameters || []).length
+                parameterCount: (node.parameters || []).length,
+                line: node.line ?? null,
+                column: node.column ?? null
             }
         );
 
@@ -153,6 +157,42 @@ function generateSymbolTable(ast) {
                 );
             } else if (member.type === "FunctionDeclaration") {
                 visitFunction(member, classScope, node.name);
+            } else if (member.type === "ConstructorDeclaration") {
+                const constructorName = `${node.name}::${member.name}`;
+
+                addSymbol(
+                    constructorName,
+                    "constructor",
+                    "Constructor",
+                    classScope,
+                    {
+                        parameterCount: (member.parameters || []).length,
+                        line: member.line ?? null,
+                        column: member.column ?? null
+                    }
+                );
+
+                const constructorScope = createScope(
+                    `Constructor: ${node.name}`,
+                    classScope.id
+                );
+
+                for (const parameter of member.parameters || []) {
+                    addSymbol(
+                        parameter.name,
+                        parameter.dataType,
+                        "Parameter",
+                        constructorScope,
+                        {
+                            line: parameter.line ?? null,
+                            column: parameter.column ?? null
+                        }
+                    );
+                }
+
+                if (member.body) {
+                    visitBlock(member.body, constructorScope, false);
+                }
             }
         }
     }
@@ -263,3 +303,7 @@ function generateSymbolTable(ast) {
 }
 
 module.exports = { generateSymbolTable };
+
+
+
+

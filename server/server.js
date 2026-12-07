@@ -7,12 +7,15 @@ const {
     startInteractiveExecution,
     getInteractiveOutput,
     sendInteractiveInput,
-    stopInteractiveExecution
+    stopInteractiveExecution,
+    cleanupInteractiveSessions
 } = require("./compiler/interactive");
 const { tokenize } = require("./analyzers/lexer");
 const { generateSymbolTable } = require("./analyzers/symbolTable");
 const { analyzeSemantics } = require("./analyzers/semantic");
 const { generateIntermediateCode } = require("./analyzers/intermediate");
+const { optimizeIntermediateCode } = require("./analyzers/optimizer");
+const { generateTargetCode } = require("./analyzers/codeGenerator");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -202,66 +205,104 @@ app.post("/api/analyze", (req, res) => {
         // Phase 1: Lexical Analysis
         const lexical = tokenize(code, language);
 
-        // Do not parse invalid token streams.
-        if (!lexical.success) {
-            return res.json({
+        // Phase 2: Syntax Analysis
+        const syntax = lexical.success
+            ? parseSyntax(lexical.tokens, language)
+            : {
                 success: false,
-                lexical,
-                syntax: {
-                    success: false,
-                    message: "Syntax analysis skipped because lexical errors were found.",
-                    errors: [],
-                    totalErrors: 0
-                }
-            });
-        }
-// Phase 2: Syntax Analysis
-const syntax = parseSyntax(lexical.tokens, language);
+                message: "Syntax analysis skipped because lexical errors were found.",
+                errors: [],
+                totalErrors: 0,
+                ast: null,
+                trace: [],
+                traceTruncated: false,
+                traceLimit: 3000
+            };
 
-// Phase 3: AST Generation
-const ast = syntax.ast;
+        // Supporting output: Abstract Syntax Tree
+        const ast = syntax.ast ?? null;
 
-// Phase 4: Symbol Table Generation
-const symbolTable = syntax.success
-    ? generateSymbolTable(ast)
-    : {
-        success: false,
-        symbols: [],
-        totalSymbols: 0,
-        scopes: 0
-    };
+        // Supporting output: Symbol Table
+        const symbolTable = syntax.success
+            ? generateSymbolTable(ast)
+            : {
+                success: false,
+                symbols: [],
+                totalSymbols: 0,
+                scopes: 0,
+                message: "Symbol table generation skipped because lexical or syntax errors were found."
+            };
 
-// Phase 5: Semantic Analysis
-const semantic = syntax.success
-    ? analyzeSemantics(ast, symbolTable, language)
-    : {
-        success: false,
-        message: "Semantic analysis skipped because syntax errors were found.",
-        errors: [],
-        totalErrors: 0
-    };
+        // Phase 3: Semantic Analysis
+        const semantic = syntax.success
+            ? analyzeSemantics(ast, symbolTable, language)
+            : {
+                success: false,
+                message: "Semantic analysis skipped because lexical or syntax errors were found.",
+                errors: [],
+                totalErrors: 0
+            };
 
-const intermediateCode = syntax.success && semantic.success
-    ? generateIntermediateCode(ast, language)
-    : {
-        success: false,
-        language,
-        instructions: [],
-        code: "",
-        totalInstructions: 0,
-        message: "Intermediate code generation skipped because syntax or semantic errors were found."
-    };
+        // Phase 4: Intermediate Code Generation
+        const intermediateCode = syntax.success && semantic.success
+            ? generateIntermediateCode(ast, language)
+            : {
+                success: false,
+                language,
+                instructions: [],
+                code: "",
+                totalInstructions: 0,
+                message: "Intermediate code generation skipped because lexical, syntax, or semantic analysis did not pass."
+            };
 
-// Phase 6: Intermediate Code Generation
-res.json({
-    success: lexical.success && syntax.success,
-    lexical,
-    syntax,
-    ast,
-    symbolTable,
-    semantic,
-    intermediateCode
-});
+        // Phase 5: Code Optimization
+        const optimization = intermediateCode.success
+            ? optimizeIntermediateCode(intermediateCode)
+            : {
+                success: false,
+                language,
+                instructions: [],
+                code: "",
+                totalInstructions: 0,
+                originalInstructions: 0,
+                optimizations: {},
+                totalOptimizations: 0,
+                message: "Code optimization skipped because intermediate code generation did not pass."
+            };
+
+        // Phase 6: Target Code Generation
+        const codeGeneration = optimization.success
+            ? generateTargetCode(optimization)
+            : {
+                success: false,
+                target: "CompileX Educational Register Machine",
+                instructions: [],
+                code: "",
+                totalInstructions: 0,
+                unsupported: [],
+                message: "Code generation skipped because code optimization did not pass."
+            };
+
+        res.json({
+            success:
+                lexical.success &&
+                syntax.success &&
+                symbolTable.success &&
+                semantic.success &&
+                intermediateCode.success &&
+                optimization.success &&
+                codeGeneration.success,
+
+            lexical,
+            syntax,
+            ast,
+            symbolTable,
+            semantic,
+            intermediateCode,
+            optimization,
+            codeGeneration
+        });
+
     } catch (error) {
         console.error("Analysis error:", error);
 
@@ -272,6 +313,30 @@ res.json({
     }
 });
 // Keep server local to this computer
-app.listen(PORT, "0.0.0.0", () => {
+const server = app.listen(PORT, "127.0.0.1", () => {
     console.log(`CompileX running at http://127.0.0.1:${PORT}`);
 });
+
+let shuttingDown = false;
+
+async function shutdown(signal) {
+    if (shuttingDown) return;
+
+    shuttingDown = true;
+    console.log(`\nCompileX shutting down (${signal})...`);
+
+    server.close(async () => {
+        try {
+            await cleanupInteractiveSessions();
+            console.log("Interactive sessions and temporary files cleaned.");
+        } catch (error) {
+            console.error("Shutdown cleanup error:", error);
+        }
+
+        process.exit(0);
+    });
+}
+
+process.on("SIGINT", () => shutdown("SIGINT"));
+process.on("SIGTERM", () => shutdown("SIGTERM"));
+

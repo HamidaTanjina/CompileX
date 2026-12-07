@@ -94,7 +94,7 @@ const accessContext = {
         };
     }
 
-    function declare(scope, name, dataType, kind = "Variable") {
+    function declare(scope, name, dataType, kind = "Variable", extra = {}) {
         if (!name) return;
 
         if (scope.symbols.has(name)) {
@@ -103,7 +103,8 @@ const accessContext = {
 
         scope.symbols.set(name, {
             dataType: normalizeType(dataType),
-            kind
+            kind,
+            ...extra
         });
     }
 
@@ -458,7 +459,7 @@ function validateConstructorCall(
 
         if (node.type === "VariableDeclaration") {
             for (const item of node.declarations || []) {
-                declare(globalScope, item.name, node.dataType);
+                declare(globalScope, item.name, node.dataType, "Variable", { arraySize: item.arraySize ?? null });
             }
         }
     }
@@ -587,18 +588,68 @@ function validateConstructorCall(
                     return left;
                 }
 
+                const leftBase = baseType(left);
+                const rightBase = baseType(right);
+
+                const isStringType = type =>
+                    ["string", "String"].includes(baseType(type));
+
+                if (
+                    node.operator === "+" &&
+                    language === "java" &&
+                    (isStringType(left) || isStringType(right))
+                ) {
+                    return "String";
+                }
+
+                if (
+                    node.operator === "+" &&
+                    language === "cpp" &&
+                    isStringType(left) &&
+                    isStringType(right)
+                ) {
+                    return "string";
+                }
+
+                const arithmeticOperators = [
+                    "+", "-", "*", "/", "%",
+                    "&", "|", "^"
+                ];
+
+                if (arithmeticOperators.includes(node.operator)) {
+                    if (left === "unknown" || right === "unknown") {
+                        return "unknown";
+                    }
+
+                    if (isNumeric(left) && isNumeric(right)) {
+                        return (
+                            leftBase === "double" ||
+                            rightBase === "double" ||
+                            leftBase === "float" ||
+                            rightBase === "float"
+                        ) ? "float" : "int";
+                    }
+
+                    report(
+                        "TypeMismatch",
+                        `Operator '${node.operator}' cannot be applied to types '${left}' and '${right}'.`,
+                        node
+                    );
+
+                    return "unknown";
+                }
+
                 if (isNumeric(left) && isNumeric(right)) {
                     return (
-                        baseType(left) === "double" ||
-                        baseType(right) === "double" ||
-                        baseType(left) === "float" ||
-                        baseType(right) === "float"
+                        leftBase === "double" ||
+                        rightBase === "double" ||
+                        leftBase === "float" ||
+                        rightBase === "float"
                     ) ? "float" : "int";
                 }
 
                 return left;
             }
-
             case "AssignmentExpression": {
                 const targetType = inferType(
                     node.left, scope, currentFunction
@@ -622,7 +673,65 @@ function validateConstructorCall(
                 return targetType;
             }
 
-            case "UnaryExpression":
+            case "UnaryExpression": {
+                const argumentType = inferType(
+                    node.argument, scope, currentFunction
+                );
+
+                if (node.operator === "*") {
+                    const pointerType = normalizeType(argumentType);
+
+                    if (
+                        !["c", "cpp"].includes(language) ||
+                        !/\*\s*$/.test(pointerType)
+                    ) {
+                        if (argumentType !== "unknown") {
+                            report(
+                                "InvalidPointerDereference",
+                                `Cannot dereference non-pointer type '${argumentType}'.` ,
+                                node
+                            );
+                        }
+
+                        return "unknown";
+                    }
+
+                    return pointerType.replace(/\s*\*$/, "").trim() || "unknown";
+                }
+
+                const addressableTypes = [
+                    "Identifier",
+                    "MemberExpression",
+                    "IndexExpression"
+                ];
+
+                const isAddressable =
+                    addressableTypes.includes(node.argument?.type) ||
+                    (
+                        node.argument?.type === "UnaryExpression" &&
+                        node.argument.operator === "*"
+                    );
+
+                if (node.operator === "&" && !isAddressable) {
+                    report(
+                        "InvalidAddressOfOperand",
+                        "Address-of operator requires an addressable expression.",
+                        node
+                    );
+                    return "unknown";
+                }
+
+                if (
+                    node.operator === "&" &&
+                    ["c", "cpp"].includes(language) &&
+                    argumentType !== "unknown"
+                ) {
+                    return `${argumentType} *`;
+                }
+
+                return argumentType;
+            }
+
             case "UpdateExpression":
                 return inferType(
                     node.argument, scope, currentFunction
@@ -651,7 +760,60 @@ case "MemberExpression": {
         currentFunction
     );
 
-    const className = baseType(objectType);
+    if (
+        node.operator === "." &&
+        objectType !== "unknown" &&
+        /\*\s*$/.test(normalizeType(objectType))
+    ) {
+        report(
+            "InvalidObjectMemberAccess",
+            `Operator '.' requires a non-pointer object, but got '${objectType}'.`,
+            {
+                line: node.propertyLine ?? node.line,
+                column: node.propertyColumn ?? node.column
+            }
+        );
+
+        return "unknown";
+    }
+
+    if (
+        node.operator === "->" &&
+        objectType !== "unknown" &&
+        !/\*\s*$/.test(normalizeType(objectType))
+    ) {
+        report(
+            "InvalidPointerMemberAccess",
+            `Operator '->' requires a pointer, but got '${objectType}'.`,
+            {
+                line: node.propertyLine ?? node.line,
+                column: node.propertyColumn ?? node.column
+            }
+        );
+
+        return "unknown";
+    }
+
+    const className = baseType(objectType)
+        .replace(/^struct\s+/, "")
+        .trim();
+
+    if (
+        node.operator === "->" &&
+        objectType !== "unknown" &&
+        !classTable.has(className)
+    ) {
+        report(
+            "InvalidPointerMemberAccess",
+            `Operator '->' requires a pointer to a class or struct, but got '${objectType}'.`,
+            {
+                line: node.propertyLine ?? node.line,
+                column: node.propertyColumn ?? node.column
+            }
+        );
+
+        return "unknown";
+    }
 
     if (classTable.has(className)) {
         const found = findClassMember(
@@ -707,7 +869,7 @@ case "MemberExpression": {
 
     return "unknown";
 }
-         case "IndexExpression":
+         case "IndexExpression": {
                 const indexType = inferType(node.index, scope, currentFunction);
 
                 if (
@@ -721,9 +883,42 @@ case "MemberExpression": {
                     );
                 }
 
+                const arraySymbol =
+                    node.object?.type === "Identifier"
+                        ? lookup(scope, node.object.name)
+                        : null;
+
+                const indexValue =
+                    node.index?.type === "Literal" &&
+                    node.index.literalType === "INTEGER_LITERAL"
+                        ? Number(node.index.value)
+                        : null;
+
+                const sizeNode = arraySymbol?.arraySize;
+
+                const arrayLength =
+                    sizeNode?.type === "Literal" &&
+                    sizeNode.literalType === "INTEGER_LITERAL"
+                        ? Number(sizeNode.value)
+                        : null;
+
+                if (
+                    Number.isInteger(indexValue) &&
+                    Number.isInteger(arrayLength) &&
+                    arrayLength > 0 &&
+                    (indexValue < 0 || indexValue >= arrayLength)
+                ) {
+                    report(
+                        "InvalidArrayIndex",
+                        `Array index ${indexValue} is outside the bounds of '${node.object.name}' (valid indexes: 0 to ${arrayLength - 1}).`,
+                        node.index
+                    );
+                }
+
                 return baseType(
                     inferType(node.object, scope, currentFunction)
                 );
+            }
 
 case "NewExpression": {
     const className = node.className;
@@ -802,15 +997,15 @@ case "CallExpression": {
             return "unknown";
         }
 
-        const matching = functions.find(
+        const countMatches = functions.filter(
             fn => fn.parameters.length === argumentsList.length
         );
 
-        if (!matching) {
+        if (countMatches.length === 0) {
             report(
                 "ArgumentCountMismatch",
                 `Function '${name}' expects ${
-                    functions[0].parameters.length
+                    [...new Set(functions.map(fn => fn.parameters.length))].join(" or ")
                 } argument(s), but received ${
                     argumentsList.length
                 }.`,
@@ -818,6 +1013,79 @@ case "CallExpression": {
             );
 
             return functions[0].returnType;
+        }
+
+        let matching = null;
+        let bestScore = Infinity;
+        let bestMatches = [];
+
+        countMatches.forEach(function (fn) {
+            let score = 0;
+            let compatible = true;
+
+            fn.parameters.forEach(function (parameter, index) {
+                const expected = normalizeType(parameter.dataType);
+                const actual = normalizeType(argumentTypes[index]);
+
+                if (expected === actual) {
+                    return;
+                }
+
+                if (actual === "unknown") {
+                    score += 2;
+                } else if (isCompatible(expected, actual)) {
+                    score += 1;
+                } else {
+                    compatible = false;
+                }
+            });
+
+            if (compatible && score < bestScore) {
+                matching = fn;
+                bestScore = score;
+                bestMatches = [fn];
+            } else if (compatible && score === bestScore) {
+                bestMatches.push(fn);
+            }
+        });
+
+        if (!matching) {
+            const expectedTypes = countMatches.map(fn =>
+                `(${fn.parameters.map(parameter => parameter.dataType).join(", ")})`
+            ).join(" or ");
+
+            report(
+                "ArgumentTypeMismatch",
+                `No overload of function '${name}' accepts argument types (${argumentTypes.join(", ")}). Expected: ${expectedTypes}.`,
+                node
+            );
+
+            return countMatches[0].returnType;
+        }
+
+        if (language === "cpp" && bestMatches.length > 1) {
+            const ambiguousTypes = bestMatches.map(fn =>
+                `(${fn.parameters.map(parameter => parameter.dataType).join(", ")})`
+            ).join(" and ");
+
+            report(
+                "AmbiguousOverload",
+                `Call to '${name}' is ambiguous. Equally compatible overloads: ${ambiguousTypes}.`,
+                node
+            );
+
+            return bestMatches[0].returnType;
+        }
+
+        if (language === "cpp" && functions.length > 1) {
+            const parameterTypes = matching.parameters.map(parameter =>
+                normalizeType(parameter.dataType)
+                    .replace(/[^A-Za-z0-9_]+/g, "_")
+                    .replace(/^_+|_+$/g, "") || "unknown"
+            );
+
+            node.resolvedFunctionName =
+                name + "__" + parameterTypes.join("__");
         }
 
         return matching.returnType;
@@ -831,7 +1099,60 @@ case "CallExpression": {
             currentFunction
         );
 
-        const className = baseType(objectType);
+        if (
+        node.operator === "." &&
+        objectType !== "unknown" &&
+        /\*\s*$/.test(normalizeType(objectType))
+    ) {
+        report(
+            "InvalidObjectMemberAccess",
+            `Operator '.' requires a non-pointer object, but got '${objectType}'.`,
+            {
+                line: node.propertyLine ?? node.line,
+                column: node.propertyColumn ?? node.column
+            }
+        );
+
+        return "unknown";
+    }
+
+    if (
+        node.operator === "->" &&
+        objectType !== "unknown" &&
+        !/\*\s*$/.test(normalizeType(objectType))
+    ) {
+        report(
+            "InvalidPointerMemberAccess",
+            `Operator '->' requires a pointer, but got '${objectType}'.`,
+            {
+                line: node.propertyLine ?? node.line,
+                column: node.propertyColumn ?? node.column
+            }
+        );
+
+        return "unknown";
+    }
+
+    const className = baseType(objectType)
+        .replace(/^struct\s+/, "")
+        .trim();
+
+    if (
+        node.operator === "->" &&
+        objectType !== "unknown" &&
+        !classTable.has(className)
+    ) {
+        report(
+            "InvalidPointerMemberAccess",
+            `Operator '->' requires a pointer to a class or struct, but got '${objectType}'.`,
+            {
+                line: node.propertyLine ?? node.line,
+                column: node.propertyColumn ?? node.column
+            }
+        );
+
+        return "unknown";
+    }
 
         // Preserve existing member and access validation.
         inferType(
@@ -885,7 +1206,7 @@ case "CallExpression": {
 
     function visitVariableDeclaration(node, scope) {
         for (const item of node.declarations || []) {
-            declare(scope, item.name, node.dataType);
+            declare(scope, item.name, node.dataType, "Variable", { arraySize: item.arraySize ?? null });
 
             if (item.initializer) {
                 let sourceType;
@@ -913,6 +1234,51 @@ if (item.initializer.type === "ConstructorCall") {
             }
         }
     }
+function statementListAlwaysReturns(statements) {
+    for (const statement of statements || []) {
+        if (statementAlwaysReturns(statement)) return true;
+
+        if (
+            statement &&
+            ["BreakStatement", "ContinueStatement"].includes(statement.type)
+        ) {
+            return false;
+        }
+    }
+    return false;
+}
+
+function statementAlwaysReturns(node) {
+    if (!node) return false;
+
+    if (node.type === "ReturnStatement") return true;
+
+    if (node.type === "BlockStatement") {
+        return statementListAlwaysReturns(node.statements);
+    }
+
+    if (node.type === "IfStatement") {
+        return Boolean(
+            node.elseBranch &&
+            statementAlwaysReturns(node.thenBranch) &&
+            statementAlwaysReturns(node.elseBranch)
+        );
+    }
+
+    if (node.type === "SwitchStatement") {
+        const cases = node.cases || [];
+        return Boolean(
+            cases.length > 0 &&
+            cases.some(item => item.test === null) &&
+            cases.every(item =>
+                statementListAlwaysReturns(item.consequent)
+            )
+        );
+    }
+
+    return false;
+}
+
 function visitFunction(node, parentScope, className = null) {
     const scope = createScope(parentScope);
     const previousClass = accessContext.currentClass;
@@ -934,6 +1300,24 @@ function visitFunction(node, parentScope, className = null) {
 
     if (node.body) {
         visitBlock(node.body, scope, false, node);
+
+        const returnType = normalizeType(node.returnType ?? node.dataType);
+        const currentLanguage = String(language || "").toLowerCase();
+        const isMainFunction =
+            node.name === "main" && ["c", "cpp", "c++"].includes(currentLanguage);
+
+        if (
+            returnType !== "unknown" &&
+            returnType !== "void" &&
+            !isMainFunction &&
+            !statementAlwaysReturns(node.body)
+        ) {
+            report(
+                "MissingReturnPath",
+                `Function '${node.name}' may finish without returning a value.`,
+                node
+            );
+        }
     }
 
     accessContext.currentClass = previousClass;
@@ -1152,3 +1536,4 @@ function visitFunction(node, parentScope, className = null) {
 }
 
 module.exports = { analyzeSemantics };
+

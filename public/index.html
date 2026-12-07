@@ -24,7 +24,7 @@
 
             <div class="brand-divider"></div>
 
-            <div class="tagline">Write · Compile · Run</div>
+            <div class="tagline">Write &#183; Compile &#183; Run</div>
         </div>
 
         <div class="top-actions">
@@ -178,7 +178,7 @@
             <div class="phase-list">
 
                 <!-- PHASE 1 -->
-                <details class="phase" open>
+                <details class="phase">
 
                     <summary>
                         <span class="phase-number">01</span>
@@ -199,7 +199,7 @@
                         </span>
 
                         <span class="phase-heading">
-                            <strong>Lexical Analyzer</strong>
+                            <strong>Lexical Analysis</strong>
                             <small id="lexicalStatus">Waiting for code...</small>
                         </span>
                     </summary>
@@ -213,8 +213,7 @@
 
                 </details>
 
-
-                <!-- PHASE 2 -->
+<!-- PHASE 2 -->
                 <details class="phase">
 
                     <summary>
@@ -243,26 +242,103 @@
                         </span>
 
                         <span class="phase-heading">
-                            <strong>Syntax Analyzer</strong>
+                            <strong>Syntax Analysis</strong>
                             <small id="syntaxStatus">Waiting for code...</small>
                         </span>
                     </summary>
 
                     <div class="phase-content">
-                        <p>Checks source code against the supported grammar.</p>
+                        <p>Checks source code against the supported grammar and builds its Abstract Syntax Tree.</p>
                         <div id="syntaxResult" class="phase-result">
+                            Waiting for code...
+                        </div>
+                        <p>Abstract Syntax Tree</p>
+                        <small id="astStatus">Waiting for code...</small>
+                        <div id="astResult" class="phase-result">
                             Waiting for code...
                         </div>
                     </div>
 
                 </details>
 
-
-                <!-- PHASE 3 -->
+<!-- PHASE 5 -->
                 <details class="phase">
 
                     <summary>
                         <span class="phase-number">03</span>
+
+                        <span class="phase-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2v3m0 14v3M4.9 4.9 7 7m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="1.8"
+                                      stroke-linecap="round"/>
+                                <circle cx="12" cy="12" r="6"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"/>
+                                <circle cx="12" cy="12" r="2"
+                                        fill="currentColor"/>
+                            </svg>
+                        </span>
+
+                        <span class="phase-heading">
+                            <strong>Semantic Analysis</strong>
+                            <small id="semanticStatus">Waiting for code...</small>
+                        </span>
+                    </summary>
+
+                    <div class="phase-content">
+                        <p>Checks declarations, types and semantic correctness, supported by the Symbol Table.</p>
+                        <div id="semanticResult" class="phase-result">
+                            Waiting for code...
+                        </div>
+                        <p>Symbol Table</p>
+                        <small id="symbolStatus">Waiting for code...</small>
+                        <div id="symbolResult" class="phase-result">
+                            Waiting for code...
+                        </div>
+                    </div>
+
+                </details>
+
+<!-- PHASE 6 -->
+                <details class="phase">
+
+                    <summary>
+                        <span class="phase-number">04</span>
+
+                        <span class="phase-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M13 2 4 14h7l-1 8 10-13h-7l0-7z"
+                                      fill="none"
+                                      stroke="currentColor"
+                                      stroke-width="1.8"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+
+                        <span class="phase-heading">
+                            <strong>Intermediate Code Generation</strong>
+                            <small id="intermediateStatus">Three-Address Code (TAC)</small>
+                        </span>
+                    </summary>
+
+                    <div class="phase-content">
+                        <p>Generates Three-Address Code (TAC) from the validated program.</p>
+                        <div id="intermediateResult" class="phase-result">
+                            Waiting for code...
+                        </div>
+                    </div>
+
+                </details>
+
+<!-- PHASE 5 -->
+                <details class="phase">
+
+                    <summary>
+                        <span class="phase-number">05</span>
 
                         <span class="phase-icon">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -287,26 +363,25 @@
                         </span>
 
                         <span class="phase-heading">
-                            <strong>Abstract Syntax Tree</strong>
-                            <small id="astStatus">Waiting for code...</small>
+                            <strong>Code Optimization</strong>
+                            <small id="optimizationStatus">Waiting for code...</small>
                         </span>
                     </summary>
 
                     <div class="phase-content">
-                        <p>Represents the structure of the source program.</p>
-                        <div id="astResult" class="phase-result">
+                        <p>Improves intermediate code using supported optimization techniques.</p>
+                        <div id="optimizationResult" class="phase-result">
                             Waiting for code...
                         </div>
                     </div>
 
                 </details>
 
-
-                <!-- PHASE 4 -->
+<!-- PHASE 6 -->
                 <details class="phase">
 
                     <summary>
-                        <span class="phase-number">04</span>
+                        <span class="phase-number">06</span>
 
                         <span class="phase-icon">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -322,84 +397,14 @@
                         </span>
 
                         <span class="phase-heading">
-                            <strong>Symbol Table</strong>
-                            <small id="symbolStatus">Waiting for code...</small>
+                            <strong>Code Generation</strong>
+                            <small id="codeGenerationStatus">Waiting for code...</small>
                         </span>
                     </summary>
 
                     <div class="phase-content">
-                        <p>Stores identifiers, data types and scope information.</p>
-                        <div id="symbolResult" class="phase-result">
-                            Waiting for code...
-                        </div>
-                    </div>
-
-                </details>
-
-
-                <!-- PHASE 5 -->
-                <details class="phase">
-
-                    <summary>
-                        <span class="phase-number">05</span>
-
-                        <span class="phase-icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2v3m0 14v3M4.9 4.9 7 7m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"
-                                      fill="none"
-                                      stroke="currentColor"
-                                      stroke-width="1.8"
-                                      stroke-linecap="round"/>
-                                <circle cx="12" cy="12" r="6"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="1.8"/>
-                                <circle cx="12" cy="12" r="2"
-                                        fill="currentColor"/>
-                            </svg>
-                        </span>
-
-                        <span class="phase-heading">
-                            <strong>Semantic Analyzer</strong>
-                            <small id="semanticStatus">Waiting for code...</small>
-                        </span>
-                    </summary>
-
-                    <div class="phase-content">
-                        <p>Checks declarations, types and semantic correctness.</p>
-                        <div id="semanticResult" class="phase-result">
-                            Waiting for code...
-                        </div>
-                    </div>
-
-                </details>
-
-
-                <!-- PHASE 6 -->
-                <details class="phase">
-
-                    <summary>
-                        <span class="phase-number">06</span>
-
-                        <span class="phase-icon">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M13 2 4 14h7l-1 8 10-13h-7l0-7z"
-                                      fill="none"
-                                      stroke="currentColor"
-                                      stroke-width="1.8"
-                                      stroke-linejoin="round"/>
-                            </svg>
-                        </span>
-
-                        <span class="phase-heading">
-                            <strong>Intermediate Code Generation</strong>
-                            <small>Three-Address Code (TAC)</small>
-                        </span>
-                    </summary>
-
-                    <div class="phase-content">
-                        <p>Generates intermediate representation of the program.</p>
-                        <div id="intermediateResult" class="phase-result">
+                        <p>Translates optimized intermediate code into CompileX educational target instructions.</p>
+                        <div id="codeGenerationResult" class="phase-result">
                             Waiting for code...
                         </div>
                     </div>
@@ -409,7 +414,7 @@
             </div>
 
             <div class="sidebar-footer">
-                CompileX <span>·</span> Compiler Construction Project
+                CompileX <span>&#183;</span> Compiler Construction Project
             </div>
 
         </aside>
@@ -420,3 +425,6 @@
 
 </body>
 </html>
+
+
+

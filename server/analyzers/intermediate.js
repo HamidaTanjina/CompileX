@@ -4,6 +4,33 @@ function generateIntermediateCode(ast, language = "c") {
     let labelCount = 0;
     let loopStack = [];
 
+    const topLevelFunctionCounts = new Map();
+
+    (ast.declarations || []).forEach(function (item) {
+        if (item.type === "FunctionDeclaration") {
+            const count = topLevelFunctionCounts.get(item.name) || 0;
+            topLevelFunctionCounts.set(item.name, count + 1);
+        }
+    });
+
+    function getFunctionName(node) {
+        const count = topLevelFunctionCounts.get(node.name) || 0;
+
+        if (count <= 1) {
+            return node.name;
+        }
+
+        const parameterTypes = (node.parameters || []).map(function (parameter) {
+            return String(parameter.dataType || "unknown")
+                .replace(/\s+/g, " ")
+                .trim()
+                .replace(/[^A-Za-z0-9_]+/g, "_")
+                .replace(/^_+|_+$/g, "") || "unknown";
+        });
+
+        return node.name + "__" + parameterTypes.join("__");
+    }
+
     function emit(text) {
         instructions.push(text);
     }
@@ -90,7 +117,8 @@ function generateIntermediateCode(ast, language = "c") {
                 let functionName = "unknown";
 
                 if (node.callee.type === "Identifier") {
-                    functionName = node.callee.name;
+                    functionName =
+                        node.resolvedFunctionName || node.callee.name;
                 } else if (node.callee.type === "MemberExpression") {
                     functionName =
                         expression(node.callee.object) + "." +
@@ -172,8 +200,22 @@ function generateIntermediateCode(ast, language = "c") {
             case "VariableDeclaration":
                 (node.declarations || []).forEach(function (item) {
                     if (item.initializer) {
-                        const value = expression(item.initializer);
-                        emit(item.name + " = " + value);
+                        if (item.initializer.type === "ConstructorCall") {
+                            const args = (item.initializer.arguments || [])
+                                .map(expression);
+
+                            args.forEach(function (arg) {
+                                emit("param " + arg);
+                            });
+
+                            emit(
+                                item.name + " = new " +
+                                node.dataType + "(" + args.length + ")"
+                            );
+                        } else {
+                            const value = expression(item.initializer);
+                            emit(item.name + " = " + value);
+                        }
                     } else {
                         emit(item.name + " = default");
                     }
@@ -321,8 +363,10 @@ function generateIntermediateCode(ast, language = "c") {
         if (!node) return;
 
         if (node.type === "FunctionDeclaration") {
+            const generatedName = getFunctionName(node);
+
             emit("");
-            emit("FUNCTION " + node.name + ":");
+            emit("FUNCTION " + generatedName + ":");
 
             (node.parameters || []).forEach(function (parameter) {
                 emit("# parameter " + parameter.name +
@@ -330,7 +374,7 @@ function generateIntermediateCode(ast, language = "c") {
             });
 
             statement(node.body);
-            emit("END FUNCTION " + node.name);
+            emit("END FUNCTION " + generatedName);
         } else if (node.type === "ClassDeclaration") {
             (node.members || []).forEach(function (member) {
                 if (member.type === "FunctionDeclaration") {
@@ -350,7 +394,7 @@ function generateIntermediateCode(ast, language = "c") {
             language: language,
             instructions: instructions,
             code: instructions.join("\n"),
-            totalInstructions: instructions.length,
+            totalInstructions: instructions.filter(line => String(line).trim() !== "").length,
             totalTemporaries: tempCount,
             totalLabels: labelCount,
             message: "Intermediate code generated successfully."
