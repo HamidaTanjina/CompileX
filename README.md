@@ -436,14 +436,5 @@ Possible future improvements include:
 - Adding more detailed compiler reports.
 - Improving the user interface and execution experience.
 
-## Author
-
-**Hamidah Parvin Tanjina**
-
-GitHub: [HamidaTanjina](https://github.com/HamidaTanjina)
-
-Project Repository: [CompileX](https://github.com/HamidaTanjina/CompileX)
-
----
 
 **CompileX – Write · Compile · Run**
