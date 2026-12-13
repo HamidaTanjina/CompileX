@@ -8,6 +8,7 @@ const languageSelect = document.getElementById("language");
 const fileName = document.getElementById("fileName");
 const output = document.getElementById("output");
 const runBtn = document.getElementById("runBtn");
+const analyzeBtn = document.getElementById("analyzeBtn");
 const clearBtn = document.getElementById("clearBtn");
 const saveBtn = document.getElementById("saveBtn");
 const copyBtn = document.getElementById("copyBtn");
@@ -107,13 +108,17 @@ require(["vs/editor/editor.main"], function () {
             cursorBlinking: "smooth",
             smoothScrolling: true,
             padding: {
-                top: 15,
-                bottom: 15
+                top: 8,
+                bottom: 8
             }
         }
     );
 
     editorReady = true;
+
+    editor.onDidChangeModelContent(() => {
+        invalidateResults("Source code changed. Previous results are outdated.");
+    });
 });
 
 // ==========================================
@@ -1354,20 +1359,60 @@ function renderIntermediate(intermediateCode) {
 // ==========================================
 
 function renderAllPhases(result, language) {
-    renderLexical(result.lexical, language);
-    renderSyntax(result.syntax);
-    renderAST(result.ast);
-    window.renderSymbolTable ? window.renderSymbolTable(result.symbolTable) : renderSymbolTable(result.symbolTable);
-    window.renderSemantic ? window.renderSemantic(result.semantic) : renderSemantic(result.semantic);
-    window.renderIntermediate ? window.renderIntermediate(result.intermediateCode) : renderIntermediate(result.intermediateCode);
+    const phases = { ...result };
+    const skipped = message => ({
+        success: false,
+        skipped: true,
+        message: "Skipped: " + message
+    });
 
-    if (window.renderOptimization) {
-        window.renderOptimization(result.optimization);
+    // A later phase is never shown as successful when its prerequisite failed.
+    if (!phases.lexical || phases.lexical.success !== true) {
+        phases.syntax = skipped("lexical analysis did not succeed.");
+        phases.ast = null;
+        phases.symbolTable = skipped("lexical analysis did not succeed.");
+        phases.semantic = skipped("lexical analysis did not succeed.");
+        phases.intermediateCode = skipped("lexical analysis did not succeed.");
+        phases.optimization = skipped("lexical analysis did not succeed.");
+        phases.codeGeneration = skipped("lexical analysis did not succeed.");
+    } else if (!phases.syntax || phases.syntax.success !== true) {
+        phases.ast = null;
+        phases.symbolTable = skipped("syntax analysis did not succeed.");
+        phases.semantic = skipped("syntax analysis did not succeed.");
+        phases.intermediateCode = skipped("syntax analysis did not succeed.");
+        phases.optimization = skipped("syntax analysis did not succeed.");
+        phases.codeGeneration = skipped("syntax analysis did not succeed.");
+    } else if (!phases.ast) {
+        phases.symbolTable = skipped("the Abstract Syntax Tree was not generated.");
+        phases.semantic = skipped("the Abstract Syntax Tree was not generated.");
+        phases.intermediateCode = skipped("the Abstract Syntax Tree was not generated.");
+        phases.optimization = skipped("the Abstract Syntax Tree was not generated.");
+        phases.codeGeneration = skipped("the Abstract Syntax Tree was not generated.");
+    } else if (!phases.symbolTable || phases.symbolTable.success !== true) {
+        phases.semantic = skipped("symbol table generation did not succeed.");
+        phases.intermediateCode = skipped("symbol table generation did not succeed.");
+        phases.optimization = skipped("symbol table generation did not succeed.");
+        phases.codeGeneration = skipped("symbol table generation did not succeed.");
+    } else if (!phases.semantic || phases.semantic.success !== true) {
+        phases.intermediateCode = skipped("semantic analysis did not succeed.");
+        phases.optimization = skipped("semantic analysis did not succeed.");
+        phases.codeGeneration = skipped("semantic analysis did not succeed.");
+    } else if (!phases.intermediateCode || phases.intermediateCode.success !== true) {
+        phases.optimization = skipped("intermediate code generation did not succeed.");
+        phases.codeGeneration = skipped("intermediate code generation did not succeed.");
+    } else if (!phases.optimization || phases.optimization.success !== true) {
+        phases.codeGeneration = skipped("code optimization did not succeed.");
     }
 
-    if (window.renderCodeGeneration) {
-        window.renderCodeGeneration(result.codeGeneration);
-    }
+    renderLexical(phases.lexical, language);
+    renderSyntax(phases.syntax);
+    renderAST(phases.ast);
+    window.renderSymbolTable ? window.renderSymbolTable(phases.symbolTable) : renderSymbolTable(phases.symbolTable);
+    window.renderSemantic ? window.renderSemantic(phases.semantic) : renderSemantic(phases.semantic);
+    window.renderIntermediate ? window.renderIntermediate(phases.intermediateCode) : renderIntermediate(phases.intermediateCode);
+
+    if (window.renderOptimization) window.renderOptimization(phases.optimization);
+    if (window.renderCodeGeneration) window.renderCodeGeneration(phases.codeGeneration);
 }
 
 // ==========================================
@@ -1414,7 +1459,7 @@ languageSelect.addEventListener("change", () => {
     resetPhases();
 
     showOutput(
-        "Language changed. Click Run Code to execute."
+        "Language changed. Click Compile to compile and run the program."
     );
 });
 
@@ -1429,7 +1474,7 @@ clearBtn.addEventListener("click", () => {
 
     resetPhases();
 
-    showOutput("Editor cleared. Write your code and click Run Code.");
+    showOutput("Editor cleared. Write your code and click Compile.");
 });
 
 // ==========================================
@@ -1631,181 +1676,281 @@ function createInteractiveTerminal(showInput) {
         inputField
     };
 }
+function setActionBusy(action, busy) {
+    const button = action === "compile" ? runBtn : analyzeBtn;
+    const other = action === "compile" ? analyzeBtn : runBtn;
+    if (!button || !other) return;
+
+    button.disabled = busy;
+    other.disabled = busy;
+    button.querySelector("span").textContent = busy
+        ? (action === "compile" ? "Compiling..." : "Analyzing...")
+        : (action === "compile" ? "Compile" : "Analyze");
+    other.querySelector("span").textContent =
+        action === "compile" ? "Analyze" : "Compile";
+}
+
+let currentActionId = 0;
+
+function invalidateResults(message = "Source code changed. Previous results are outdated.") {
+    currentActionId += 1;
+
+    if (activeSessionId) {
+        const sessionToStop = activeSessionId;
+        activeSessionId = null;
+        fetch(`/api/run/${sessionToStop}`, { method: "DELETE" }).catch(() => {});
+    }
+
+    if (runBtn && analyzeBtn) {
+        runBtn.disabled = false;
+        analyzeBtn.disabled = false;
+        runBtn.querySelector("span").textContent = "Compile";
+        analyzeBtn.querySelector("span").textContent = "Analyze";
+    }
+
+    window.__compilexLast = null;
+    resetPhases();
+    showOutput(message);
+}
+
+function getCurrentSource() {
+    return {
+        language: languageSelect.value,
+        code: editor.getValue()
+    };
+}
+
+function sourceIsUnchanged(source) {
+    return editorReady && editor &&
+        languageSelect.value === source.language &&
+        editor.getValue() === source.code;
+}
+
+function appendOutputLine(element, value) {
+    if (value === undefined || value === null || value === "") return;
+    element.textContent += String(value);
+    if (!String(value).endsWith("\n")) element.textContent += "\n";
+}
+
+// COMPILE: compile the current source and execute it. No analysis request is made here.
 runBtn.addEventListener("click", async () => {
     if (!editorReady || !editor) {
-        showOutput("The code editor is still loading. Please wait.");
+        showOutput("The code editor is still loading. Please wait.", "error");
         return;
     }
 
-    const language = languageSelect.value;
-    const code = editor.getValue();
-
-    if (!code.trim()) {
-        showOutput("Please write some code before running.", "error");
+    const source = getCurrentSource();
+    if (!["c", "cpp", "java"].includes(source.language)) {
+        showOutput("Invalid programming language selected.", "error");
+        return;
+    }
+    if (!source.code.trim()) {
+        showOutput("Please write some code before compiling.", "error");
         return;
     }
 
-    runBtn.disabled = true;
-    runBtn.querySelector("span").textContent = "Running...";
-
-    resetPhases();
-
-    [
-        ["lexicalStatus", "Analyzing..."],
-        ["syntaxStatus", "Waiting..."],
-        ["astStatus", "Waiting..."],
-        ["symbolStatus", "Waiting..."],
-        ["semanticStatus", "Waiting..."],
-        ["optimizationStatus", "Waiting..."],
-        ["codeGenerationStatus", "Waiting..."]
-    ].forEach(([id, status]) => {
-        setStatus(id, status);
-    });
-
-    setIntermediateStatus("Waiting...");
-
+    const actionId = ++currentActionId;
+    setActionBusy("compile", true);
     activeSessionId = null;
 
-    const needsInput = programMayReadInput(language, code);
-    const terminal = createInteractiveTerminal(needsInput);
+    const terminal = createInteractiveTerminal(programMayReadInput(source.language, source.code));
+    terminal.terminalText.textContent = "Compilation: IN PROGRESS\nExecution: NOT STARTED\n";
 
     try {
-        const [runResponse, analysisResponse] = await Promise.all([
-            fetch("/api/run/start", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    language,
-                    code
-                })
-            }),
+        const response = await fetch("/api/run/start", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(source)
+        });
+        const runResult = await response.json();
 
-            fetch("/api/analyze", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    language,
-                    code
-                })
-            })
-        ]);
-
-        const runResult = await runResponse.json();
-        const analysisResult = await analysisResponse.json();
-
-        if (analysisResponse.ok) {
-            renderAllPhases(analysisResult, language);
-            // showAnalysisWorkspace();
-        } else {
-            setPhase(
-                "lexicalResult",
-                analysisResult.message || "Analysis request failed."
-            );
-            setStatus("lexicalStatus", "Request failed", false);
+        if (actionId !== currentActionId || !sourceIsUnchanged(source)) {
+            if (runResult.sessionId) {
+                fetch(`/api/run/${runResult.sessionId}`, { method: "DELETE" }).catch(() => {});
+            }
+            return;
         }
 
-        if (!runResponse.ok || !runResult.success) {
+        if (!response.ok || runResult.success !== true) {
             terminal.terminalText.textContent =
-                runResult.output || "Program could not start.";
+                "Compilation: FAILED\nExecution: NOT STARTED\n\n" +
+                String(runResult.output || runResult.message || "The compiler did not return a successful result.");
 
+            if (Array.isArray(runResult.warnings) && runResult.warnings.length) {
+                appendOutputLine(terminal.terminalText, "\nCompiler warnings:");
+                runResult.warnings.forEach(warning => appendOutputLine(terminal.terminalText, warning));
+            }
             if (terminal.inputField) terminal.inputField.disabled = true;
             return;
         }
 
-        activeSessionId = runResult.sessionId;
+        if (!runResult.sessionId) {
+            terminal.terminalText.textContent =
+                "Compilation: SUCCESS\nExecution: COULD NOT START\n\n" +
+                String(runResult.output || runResult.message || "The backend did not return an execution session.");
+            if (terminal.inputField) terminal.inputField.disabled = true;
+            return;
+        }
 
-        terminal.terminalText.textContent = "";
+        const sessionId = runResult.sessionId;
+        activeSessionId = sessionId;
+        terminal.terminalText.textContent =
+            "Compilation: SUCCESS\nExecution: RUNNING\n\nProgram output:\n";
+
+        if (Array.isArray(runResult.warnings) && runResult.warnings.length) {
+            appendOutputLine(terminal.terminalText, "Compiler warnings:");
+            runResult.warnings.forEach(warning => appendOutputLine(terminal.terminalText, warning));
+            appendOutputLine(terminal.terminalText, "");
+        }
 
         if (terminal.inputField) terminal.inputField.focus();
 
-        // Poll only newly generated program output.
         let outputOffset = 0;
+        let finalExecutionResult = null;
+        let pollingFailed = false;
 
-        while (activeSessionId) {
+        while (activeSessionId === sessionId && actionId === currentActionId) {
             await new Promise(resolve => setTimeout(resolve, 200));
 
-            const response = await fetch(
-                `/api/run/${activeSessionId}/output?offset=${outputOffset}`
+            if (!sourceIsUnchanged(source)) break;
+
+            const outputResponse = await fetch(
+                `/api/run/${sessionId}/output?offset=${outputOffset}`
             );
 
-            if (!response.ok) {
-                terminal.terminalText.textContent +=
-                    "\nCould not retrieve program output.\n";
+            if (!outputResponse.ok) {
+                pollingFailed = true;
+                appendOutputLine(terminal.terminalText, "\n[Could not retrieve execution output from the backend.]");
                 break;
             }
 
-            const result = await response.json();
-
+            const result = await outputResponse.json();
             if (result.output) {
-                terminal.terminalText.textContent += result.output;
+                const cleanOutput = String(result.output).trim();
+                if (cleanOutput === "Program executed successfully (no output).") {
+                    appendOutputLine(terminal.terminalText, "[Program produced no output.]");
+                } else if (!/^Program exited with code -?\d+\.$/.test(cleanOutput)) {
+                    terminal.terminalText.textContent += result.output;
+                }
             }
+            if (result.stderr) appendOutputLine(terminal.terminalText, result.stderr);
+            if (result.error) appendOutputLine(terminal.terminalText, result.error);
 
             outputOffset = result.nextOffset ?? outputOffset;
-
             output.scrollTop = output.scrollHeight;
 
-            if (!result.running) {
+            if (result.running === false) {
+                finalExecutionResult = result;
+                terminal.terminalText.textContent =
+        terminal.terminalText.textContent.replace(
+            "Execution: RUNNING",
+            "Execution: COMPLETED"
+        );
+
                 break;
             }
         }
 
+        if (actionId !== currentActionId || !sourceIsUnchanged(source)) return;
+
         if (terminal.inputField) terminal.inputField.disabled = true;
 
-        if (activeSessionId) {
-            activeSessionId = null;
+        if (finalExecutionResult) {
+            const exitCode = finalExecutionResult.exitCode ??
+                finalExecutionResult.code ?? finalExecutionResult.returnCode;
+            if (typeof exitCode === "number") {
+                appendOutputLine(terminal.terminalText,
+                    `\nExecution: ${exitCode === 0 ? "COMPLETED" : "FAILED"} (Exit code: ${exitCode})`);
+            } else {
+                appendOutputLine(terminal.terminalText, "\nExecution: COMPLETED");
+            }
+            if (finalExecutionResult.runtimeError) {
+                appendOutputLine(terminal.terminalText, finalExecutionResult.runtimeError);
+            }
+            if (Array.isArray(finalExecutionResult.warnings) && finalExecutionResult.warnings.length) {
+                appendOutputLine(terminal.terminalText, "Runtime/compiler warnings:");
+                finalExecutionResult.warnings.forEach(warning => appendOutputLine(terminal.terminalText, warning));
+            }
+        } else if (pollingFailed) {
+            appendOutputLine(terminal.terminalText, "Execution status: UNKNOWN (output polling failed)");
         }
 
     } catch (error) {
-        console.error("CompileX error:", error);
-
-        terminal.terminalText.textContent =
-            "Could not connect to the CompileX backend.\n\n" +
-            "Please check that the backend server is running.";
-
-        if (terminal.inputField) terminal.inputField.disabled = true;
-
-        const resultIds = [
-            "lexicalResult",
-            "syntaxResult",
-            "astResult",
-            "symbolResult",
-            "semanticResult",
-            "intermediateResult",
-            "optimizationResult",
-            "codeGenerationResult"
-        ];
-
-        resultIds.forEach(id => {
-            setPhase(
-                id,
-                "Analysis could not be completed. Check the backend server."
-            );
-        });
-
-        [
-            "lexicalStatus",
-            "syntaxStatus",
-            "astStatus",
-            "symbolStatus",
-            "semanticStatus",
-            "optimizationStatus",
-            "codeGenerationStatus"
-        ].forEach(id => {
-            setStatus(id, "Backend connection failed", false);
-        });
-
-        setIntermediateStatus("Backend connection failed", false);
-
+        console.error("CompileX compile error:", error);
+        if (actionId === currentActionId && sourceIsUnchanged(source)) {
+            terminal.terminalText.textContent =
+                "Compilation/Execution request failed.\n\n" +
+                (error.message || "Could not connect to the CompileX backend.");
+        }
     } finally {
-        activeSessionId = null;
-        runBtn.disabled = false;
-        runBtn.querySelector("span").textContent = "Run Code";
+        if (actionId === currentActionId) {
+            activeSessionId = null;
+            setActionBusy("compile", false);
+        }
     }
 });
+
+// ANALYZE: run only the compiler analysis pipeline. It never starts program execution.
+analyzeBtn.addEventListener("click", async () => {
+    if (!editorReady || !editor) {
+        showOutput("The code editor is still loading. Please wait.", "error");
+        return;
+    }
+
+    const source = getCurrentSource();
+    if (!["c", "cpp", "java"].includes(source.language)) {
+        showOutput("Invalid programming language selected.", "error");
+        return;
+    }
+    if (!source.code.trim()) {
+        showOutput("Please write some code before analysis.", "error");
+        return;
+    }
+
+    const actionId = ++currentActionId;
+    setActionBusy("analyze", true);
+    resetPhases();
+    [
+        "lexicalStatus", "syntaxStatus", "astStatus", "symbolStatus",
+        "semanticStatus", "optimizationStatus", "codeGenerationStatus"
+    ].forEach(id => setStatus(id, "Analyzing..."));
+    setIntermediateStatus("Analyzing...");
+
+    try {
+        const response = await fetch("/api/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(source)
+        });
+        const analysisResult = await response.json();
+
+        if (actionId !== currentActionId || !sourceIsUnchanged(source)) return;
+
+        if (!response.ok) {
+            const message = analysisResult.message || analysisResult.error || "Compiler analysis request failed.";
+            setPhase("lexicalResult", message);
+            setStatus("lexicalStatus", "Analysis request failed", false);
+            return;
+        }
+
+        window.renderAllPhases(analysisResult, source.language);
+        
+
+    } catch (error) {
+        console.error("CompileX analysis error:", error);
+        if (actionId === currentActionId && sourceIsUnchanged(source)) {
+            const message = error.message || "Could not connect to the CompileX backend.";
+            setPhase("lexicalResult", message);
+            setStatus("lexicalStatus", "Backend connection failed", false);
+            
+        }
+    } finally {
+        if (actionId === currentActionId) {
+            setActionBusy("analyze", false);
+        }
+    }
+});
+
 // INITIAL STATE
 // ==========================================
 
@@ -2154,7 +2299,6 @@ window.renderCodeGeneration = function (cg) {
 const origAll = window.renderAllPhases;
 window.renderAllPhases = function (result, language) { window.__compilexLast = result; return origAll.apply(this, arguments); };
 })();
-
 
 
 

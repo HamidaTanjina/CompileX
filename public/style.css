@@ -1,4 +1,4 @@
-/* ==========================================
+﻿/* ==========================================
    COMPILEX - REFERENCE SCREENSHOT DESIGN
 ========================================== */
 
@@ -4456,4 +4456,314 @@ body.analysis-mode #astResult .ast-stats-table td {
     box-sizing: border-box !important;
 }
 
-/* END AST PROPERTY WRAPPING */
+
+/* =========================================================
+   COMPILEX - CLEAN, CONSISTENT WORKSPACE OVERRIDES
+   Preserves the existing nebula background and purple palette.
+   ========================================================= */
+
+:root {
+    --ui-border-soft: rgba(190, 166, 255, 0.24);
+    --ui-border-strong: rgba(190, 166, 255, 0.38);
+    --ui-header-bg: rgba(47, 34, 103, 0.96);
+}
+
+/* Give the three main panels a consistent, restrained frame. */
+.editor-card,
+.output-card,
+.phase-sidebar {
+    border: 1px solid var(--ui-border-strong);
+    border-radius: 11px;
+    box-shadow: 0 5px 18px rgba(5, 3, 24, 0.22);
+}
+
+/* Standard, matching headers for Editor, Output and Compilation Phases. */
+.editor-toolbar,
+.output-toolbar,
+.sidebar-heading {
+    min-height: 46px;
+    height: 46px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    background: var(--ui-header-bg);
+    border-bottom: 1px solid var(--ui-border-soft);
+    box-shadow: none;
+}
+
+.section-title {
+    gap: 9px;
+    color: #f7f3ff;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: 0.1px;
+}
+
+.section-title svg {
+    width: 19px;
+    height: 19px;
+    color: #cbb7ff;
+}
+
+.sidebar-heading {
+    gap: 10px;
+}
+
+.sidebar-heading-icon {
+    width: 25px;
+    height: 25px;
+    color: #cbb7ff;
+    filter: none;
+}
+
+.sidebar-heading-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.sidebar-heading h2 {
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.25;
+}
+
+.sidebar-heading p {
+    margin-top: 2px;
+    color: #c9c0e5;
+    font-size: 10px;
+}
+
+/* Editor: remove excess visual padding without changing the editor theme. */
+.editor-card {
+    background: rgba(27, 19, 76, 0.92);
+}
+
+#editor {
+    padding: 0;
+    min-height: 0;
+}
+
+#editor .monaco-editor,
+#editor .monaco-editor .overflow-guard {
+    border-radius: 0 0 10px 10px;
+}
+
+#editor .monaco-editor .margin {
+    background: #0e102d;
+}
+
+/* Keep output readable and aligned with the editor's 14px monospace text. */
+.output-content {
+    padding: 10px 13px;
+    background: rgba(12, 13, 39, 0.96);
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.output-content .output-success,
+.output-content .output-label,
+.output-content .output-program {
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.output-content .output-success {
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.output-content .output-label {
+    margin-top: 7px;
+    font-weight: 700;
+}
+
+.output-placeholder {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* Make phase entries look like a consistent list of professional cards. */
+.phase-list {
+    padding: 8px 9px 10px;
+    background: rgba(20, 14, 57, 0.20);
+}
+
+.phase {
+    margin: 0 0 7px;
+    overflow: hidden;
+    border: 1px solid rgba(190, 166, 255, 0.19);
+    border-radius: 8px;
+    background: rgba(18, 14, 53, 0.34);
+}
+
+.phase:last-child {
+    margin-bottom: 0;
+    border-bottom: 1px solid rgba(190, 166, 255, 0.19);
+}
+
+.phase summary {
+    min-height: 58px;
+    padding: 8px 11px;
+    gap: 10px;
+    background: transparent;
+}
+
+.phase summary:hover {
+    background: rgba(167, 137, 255, 0.09);
+}
+
+.phase[open] {
+    border-color: rgba(190, 166, 255, 0.36);
+    background: rgba(17, 13, 49, 0.52);
+}
+
+.phase[open] summary {
+    background: rgba(145, 112, 220, 0.10);
+    border-bottom: 1px solid rgba(190, 166, 255, 0.16);
+}
+
+/* Replace the bright gradient number bubbles with subtle numbered markers. */
+.phase-number {
+    width: 31px;
+    height: 31px;
+    min-width: 31px;
+    border: 1px solid rgba(199, 177, 255, 0.36);
+    border-radius: 8px;
+    background: rgba(128, 91, 196, 0.22);
+    color: #e4d9ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    box-shadow: none;
+}
+
+.phase-icon {
+    width: 27px;
+    height: 27px;
+    color: #b8a1ee;
+    filter: none;
+}
+
+.phase-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.phase-heading {
+    gap: 3px;
+}
+
+.phase-heading strong {
+    color: #f6f2ff;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+.phase-heading small {
+    color: #bdb3d8;
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.phase-content {
+    padding: 10px 11px 12px 58px;
+}
+
+.phase-content > p {
+    color: #c9c0e2;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.phase-result {
+    border-color: rgba(178, 153, 236, 0.22);
+    border-radius: 7px;
+    background: rgba(9, 9, 34, 0.54);
+}
+
+/* Status text stays distinct without introducing extra neon effects. */
+.phase-heading small.status-success,
+.phase-heading .status-success {
+    color: #79dfa7;
+}
+
+.phase-heading small.status-error,
+.phase-heading .status-error {
+    color: #ff9aaa;
+}
+
+.phase-heading small.status-pending,
+.phase-heading .status-pending {
+    color: #c5b9e3;
+}
+
+/* Slightly tighter workspace gutters, keeping the same two-column layout. */
+.workspace {
+    gap: 12px;
+    padding: 12px;
+}
+
+.left-column {
+    gap: 12px;
+}
+
+/* Keep the existing layout usable on narrower screens. */
+@media (max-width: 1050px) {
+    .workspace {
+        grid-template-columns: minmax(0, 1fr) 340px;
+    }
+
+    .phase-list {
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+}
+
+@media (max-width: 800px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+    }
+
+    .workspace {
+        height: auto;
+        min-height: calc(100vh - 68px);
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .left-column {
+        grid-template-rows: minmax(380px, 1fr) minmax(220px, auto);
+    }
+
+    .phase-sidebar {
+        min-height: 420px;
+    }
+}
+
+@media (max-width: 520px) {
+    .editor-toolbar,
+    .output-toolbar,
+    .sidebar-heading {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .phase summary {
+        gap: 8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .phase-content {
+        padding-left: 12px;
+    }
+
+    .toolbar-btn {
+        min-width: 0;
+        padding: 0 9px;
+    }
+}

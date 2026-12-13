@@ -209,9 +209,10 @@ async function startInteractiveExecution(language, sourceCode) {
         });
 
         child.on("close", code => {
-            session.running = false;
-            session.exitCode = code;
-            session.success = code === 0;
+           session.running = false;
+           session.status = "completed";
+           session.exitCode = code;
+           session.success = code === 0;
 
             clearTimeout(session.executionTimer);
 
@@ -233,11 +234,14 @@ async function startInteractiveExecution(language, sourceCode) {
         });
 
         return {
-            success: true,
-            stage: "execution",
-            sessionId,
-            output: "Program started. Enter input below if required."
-        };
+    success: true,
+    stage: "execution",
+    sessionId,
+    output: "Program started. Enter input below if required.",
+    warnings: compilation.stderr.trim()
+        ? [compilation.stderr.trim()]
+        : []
+};
 
     } catch (error) {
         await fs.rm(directory, {
