@@ -5,28 +5,6 @@ CompileX is an educational compiler platform developed to demonstrate the major 
 The project aims to make compiler concepts easier to understand through practical implementation and visual reports.
 
 ---
-
-## Table of Contents
-
-- [Project Overview](#project-overview)
-- [Features](#features)
-- [Supported Languages](#supported-languages)
-- [Compiler Architecture](#compiler-architecture)
-- [Technologies Used](#technologies-used)
-- [Project Structure](#project-structure)
-- [Requirements](#requirements)
-- [Installation and Setup](#installation-and-setup)
-- [How to Use](#how-to-use)
-- [Compiler Phases](#compiler-phases)
-- [Example Program](#example-program)
-- [API Endpoints](#api-endpoints)
-- [Error Handling](#error-handling)
-- [Limitations](#limitations)
-- [Future Improvements](#future-improvements)
-- [Author](#author)
-
----
-
 ## Project Overview
 
 CompileX demonstrates how source code moves through the different stages of a compiler.
