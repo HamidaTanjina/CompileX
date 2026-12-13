@@ -74,29 +74,39 @@ require.config({
 
 require(["vs/editor/editor.main"], function () {
 
-    monaco.editor.defineTheme("cosmic-purple", {
-        base: "vs-dark",
-        inherit: true,
-        rules: [],
-        colors: {
-            "editor.background": "#0e102d",
-            "editor.foreground": "#f5edff",
-            "editorLineNumber.foreground": "#8277a8",
-            "editorLineNumber.activeForeground": "#d9bfff",
-            "editor.lineHighlightBackground": "#201b46",
-            "editor.selectionBackground": "#684c91",
-            "editorCursor.foreground": "#d6b7ff",
-            "editorIndentGuide.background": "#302650",
-            "editorIndentGuide.activeBackground": "#7451a8"
-        }
-    });
+  monaco.editor.defineTheme("compilex-dark", {
+    base: "vs-dark",
+    inherit: true,
 
+    rules: [
+        { token: "", foreground: "FFFFFF" },
+        { token: "keyword", foreground: "569CD6" },
+        { token: "string", foreground: "CE9178" },
+        { token: "number", foreground: "B5CEA8" },
+        { token: "comment", foreground: "7F9F8F", fontStyle: "italic" },
+        { token: "type", foreground: "4EC9B0" },
+        { token: "identifier", foreground: "FFFFFF" }
+    ],
+
+    colors: {
+        "editor.background": "#101D35",
+        "editor.foreground": "#FFFFFF",
+        "editorLineNumber.foreground": "#7890AD",
+        "editorLineNumber.activeForeground": "#FFFFFF",
+        "editorGutter.background": "#101D35",
+        "editor.lineHighlightBackground": "#1B2E49",
+        "editor.selectionBackground": "#365C85",
+        "editorCursor.foreground": "#69C5F5"
+    }
+});
+
+monaco.editor.setTheme("compilex-dark");
     editor = monaco.editor.create(
         document.getElementById("editor"),
         {
             value: starterCode.c,
             language: "c",
-            theme: "cosmic-purple",
+            theme: "compilex-dark",
             automaticLayout: true,
             fontSize: 14,
             fontFamily: "Consolas, monospace",
@@ -2299,7 +2309,6 @@ window.renderCodeGeneration = function (cg) {
 const origAll = window.renderAllPhases;
 window.renderAllPhases = function (result, language) { window.__compilexLast = result; return origAll.apply(this, arguments); };
 })();
-
 
 
 

@@ -4767,3 +4767,827 @@ body.analysis-mode #astResult .ast-stats-table td {
         padding: 0 9px;
     }
 }
+
+
+
+/* ==========================================================
+   COMPILEX - MIDNIGHT BLUE + ICE BLUE THEME
+   Palette-only override: preserves existing layout and logic.
+   ========================================================== */
+
+:root {
+    --bg-dark: #101D35;
+    --panel: rgba(25, 44, 74, 0.96);
+    --panel-strong: rgba(38, 63, 99, 0.98);
+    --panel-inner: rgba(11, 20, 40, 0.96);
+
+    --purple: #4D83C5;
+    --purple-light: #A9D2F5;
+    --pink: #78AEE8;
+    --blue: #A9D2F5;
+
+    --text: #E1EDFA;
+    --muted: #B8CBE0;
+    --green: #79DFA7;
+    --red: #FF9AAA;
+
+    --border: rgba(120, 165, 215, 0.42);
+    --glow: rgba(77, 131, 197, 0.20);
+}
+
+html, body {
+    color: #E1EDFA;
+    background-color: #101D35;
+}
+
+body {
+    background-image:
+        radial-gradient(ellipse at top left, rgba(77, 131, 197, 0.13), transparent 48%),
+        linear-gradient(135deg, #101D35 0%, #142641 55%, #0D192D 100%) !important;
+    background-attachment: fixed;
+}
+
+/* Top navigation and brand */
+.topbar {
+    background: rgba(16, 29, 53, 0.97) !important;
+    border-bottom: 1px solid rgba(120, 165, 215, 0.35) !important;
+    box-shadow: 0 4px 22px rgba(0, 0, 0, 0.24) !important;
+}
+.logo {
+    background: linear-gradient(140deg, #A9D2F5, #4D83C5) !important;
+    color: #101D35 !important;
+    box-shadow: 0 3px 14px rgba(77, 131, 197, 0.28) !important;
+}
+.brand-name span,
+.sidebar-footer span {
+    color: #A9D2F5 !important;
+}
+.brand-divider {
+    background: rgba(169, 210, 245, 0.30) !important;
+}
+.tagline {
+    color: #C6D9ED !important;
+}
+
+/* Main cards and toolbars */
+.editor-card,
+.output-card,
+.phase-sidebar {
+    background: linear-gradient(145deg, rgba(25, 44, 74, 0.98), rgba(16, 29, 53, 0.99)) !important;
+    border: 1px solid rgba(120, 165, 215, 0.42) !important;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(225, 237, 250, 0.035) !important;
+}
+.editor-toolbar,
+.output-toolbar,
+.sidebar-heading {
+    background: linear-gradient(105deg, #263F63, #1B3455) !important;
+    border-bottom: 1px solid rgba(120, 165, 215, 0.30) !important;
+}
+.section-title,
+.sidebar-heading h2 {
+    color: #E1EDFA !important;
+}
+.section-title svg,
+.sidebar-heading-icon {
+    color: #A9D2F5 !important;
+    filter: none !important;
+}
+.sidebar-heading p {
+    color: #B8CBE0 !important;
+}
+
+/* Buttons and selectors */
+#language {
+    background: #192C4A !important;
+    border: 1px solid rgba(120, 165, 215, 0.48) !important;
+    color: #E1EDFA !important;
+    box-shadow: none !important;
+}
+#language option {
+    background: #192C4A !important;
+    color: #E1EDFA !important;
+}
+#language:focus {
+    border-color: #A9D2F5 !important;
+    box-shadow: 0 0 0 2px rgba(169, 210, 245, 0.12) !important;
+}
+.run-btn {
+    background: linear-gradient(115deg, #4D83C5, #386CA9) !important;
+    border: 1px solid rgba(169, 210, 245, 0.48) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 13px rgba(45, 96, 157, 0.30) !important;
+}
+.run-btn:hover {
+    background: linear-gradient(115deg, #6599D2, #4D83C5) !important;
+    box-shadow: 0 5px 17px rgba(77, 131, 197, 0.32) !important;
+}
+.toolbar-btn {
+    background: #263F63 !important;
+    border: 1px solid rgba(120, 165, 215, 0.38) !important;
+    color: #E1EDFA !important;
+    box-shadow: none !important;
+}
+.toolbar-btn:hover {
+    background: #34577F !important;
+    border-color: #8CB8E5 !important;
+    box-shadow: 0 0 10px rgba(77, 131, 197, 0.18) !important;
+}
+
+/* Editor, stdin and output */
+#editor,
+#editor .monaco-editor,
+#editor .monaco-editor .overflow-guard,
+#editor .monaco-editor .margin {
+    background-color: #0B1428 !important;
+}
+.stdin-panel {
+    background: #14243D !important;
+    border-top-color: #304D70 !important;
+}
+.stdin-panel label,
+.stdin-panel small {
+    color: #C6D9ED !important;
+}
+#customInput,
+.terminal-input {
+    background: #0B1428 !important;
+    color: #E1EDFA !important;
+    border: 1px solid #49678B !important;
+}
+#customInput:focus,
+.terminal-input:focus {
+    border-color: #A9D2F5 !important;
+}
+#customInput::placeholder {
+    color: #91A9C4 !important;
+}
+.output-content {
+    background: #0B1428 !important;
+    color: #E1EDFA !important;
+}
+.output-content .output-label,
+.terminal-prompt {
+    color: #A9D2F5 !important;
+}
+.terminal-input-row {
+    background: #0B1428 !important;
+    border-top-color: #304D70 !important;
+}
+.terminal-send-btn {
+    background: #4D83C5 !important;
+    color: #FFFFFF !important;
+}
+.terminal-send-btn:hover {
+    background: #6599D2 !important;
+}
+.output-placeholder {
+    color: #91A9C4 !important;
+}
+
+/* Phase navigation and all six phase cards */
+.phase-list {
+    background: rgba(16, 29, 53, 0.35) !important;
+    scrollbar-color: #49678B transparent !important;
+}
+.phase-list::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+    background: #49678B !important;
+}
+.phase {
+    background: rgba(38, 63, 99, 0.34) !important;
+    border: 1px solid rgba(120, 165, 215, 0.26) !important;
+    border-bottom-color: rgba(120, 165, 215, 0.26) !important;
+}
+.phase[open] {
+    background: rgba(25, 44, 74, 0.72) !important;
+    border-color: rgba(169, 210, 245, 0.48) !important;
+}
+.phase summary:hover {
+    background: rgba(77, 131, 197, 0.16) !important;
+}
+.phase[open] summary {
+    background: rgba(77, 131, 197, 0.13) !important;
+    border-bottom-color: rgba(120, 165, 215, 0.25) !important;
+}
+.phase summary::after {
+    border-color: #C6DDF2 !important;
+}
+.phase-number {
+    background: #304D70 !important;
+    border: 1px solid rgba(169, 210, 245, 0.42) !important;
+    color: #E1EDFA !important;
+    box-shadow: none !important;
+}
+.phase-icon {
+    color: #A9D2F5 !important;
+    filter: none !important;
+}
+.phase-heading strong {
+    color: #E1EDFA !important;
+}
+.phase-heading small,
+.phase-content > p {
+    color: #B8CBE0 !important;
+}
+.phase-content {
+    color: #D4E4F4 !important;
+}
+
+/* Every nested report, panel, card and result surface inside every phase */
+.phase-result,
+.phase-content pre,
+.phase-content code,
+.phase-content .lexical-summary,
+.phase-content .lexical-stat-list,
+.phase-content .lexical-report-card,
+.phase-content .lexical-stat-card,
+.phase-content .syntax-summary-card,
+.phase-content .syntax-result-panel,
+.phase-content .syntax-validation-panel,
+.phase-content .syntax-no-errors,
+.phase-content .syntax-table-wrap,
+.phase-content .syntax-trace-table-wrap,
+.phase-content .lexical-table-wrap,
+.phase-content [class*="result-panel"],
+.phase-content [class*="report-card"],
+.phase-content [class*="summary-card"],
+.phase-content [class*="info-card"],
+.phase-content [class*="stat-card"],
+.phase-content [class*="table-wrap"],
+.phase-content [class*="code-block"],
+.phase-content [class*="code-panel"],
+.phase-content [class*="output-panel"],
+.phase-content [class*="content-box"] {
+    background-color: rgba(11, 20, 40, 0.88) !important;
+    border-color: rgba(120, 165, 215, 0.28) !important;
+    color: #D4E4F4 !important;
+}
+.phase-result {
+    background: rgba(11, 20, 40, 0.88) !important;
+    border: 1px solid rgba(120, 165, 215, 0.30) !important;
+    color: #D4E4F4 !important;
+    scrollbar-color: #49678B transparent !important;
+}
+
+/* Consistent ice-blue report headings and supporting text */
+.phase-content h1,
+.phase-content h2,
+.phase-content h3,
+.phase-content h4,
+.phase-content .lexical-section-title,
+.phase-content .lexical-reference-heading,
+.phase-content .syntax-section-title,
+.phase-content [class*="section-title"],
+.phase-content [class*="report-heading"] {
+    color: #A9D2F5 !important;
+    border-bottom-color: rgba(120, 165, 215, 0.30) !important;
+}
+.phase-content p,
+.phase-content label,
+.phase-content span,
+.phase-content li,
+.phase-content td,
+.phase-content th,
+.phase-content small {
+    color: #D4E4F4;
+}
+.phase-content strong,
+.phase-content b {
+    color: #E1EDFA;
+}
+
+/* Tables across all phases */
+.phase-content table,
+.phase-result table,
+.phase-content .lexical-token-table,
+.phase-content .syntax-table,
+.phase-content .syntax-trace-table {
+    color: #D4E4F4 !important;
+    border-color: rgba(120, 165, 215, 0.25) !important;
+}
+.phase-content th,
+.phase-result th,
+.phase-content .lexical-token-table th,
+.phase-content .syntax-table th,
+.phase-content .syntax-trace-table th {
+    background: #304D70 !important;
+    color: #E1EDFA !important;
+    border-color: rgba(120, 165, 215, 0.30) !important;
+}
+.phase-content td,
+.phase-result td,
+.phase-content .lexical-token-table td,
+.phase-content .syntax-table td,
+.phase-content .syntax-trace-table td {
+    background: rgba(25, 44, 74, 0.78) !important;
+    color: #D4E4F4 !important;
+    border-color: rgba(120, 165, 215, 0.22) !important;
+}
+
+/* Recolor remaining phase-specific purple accents */
+.lexical-section-icon {
+    background: linear-gradient(145deg, #4D83C5, #263F63) !important;
+    box-shadow: none !important;
+}
+.lexical-summary b,
+.lexical-token-value,
+.lexical-token-type,
+.lexical-stat-item strong,
+.syntax-count,
+.syntax-section-icon {
+    color: #A9D2F5 !important;
+}
+.syntax-section-icon {
+    background: rgba(77, 131, 197, 0.18) !important;
+    border-color: rgba(120, 165, 215, 0.32) !important;
+}
+.lexical-token-table th,
+.syntax-table th {
+    background: #304D70 !important;
+}
+.lexical-table-footer,
+.syntax-trace-description,
+.syntax-summary-label {
+    color: #AFC3D9 !important;
+}
+
+/* Preserve meaningful success and error feedback */
+.status-success,
+.output-content .output-success,
+.lexical-good,
+.lexical-success-message,
+.syntax-good-text,
+.syntax-no-errors strong,
+.syntax-empty-cell {
+    color: #79DFA7 !important;
+}
+.status-error,
+.lexical-bad,
+.lexical-error-list,
+.syntax-bad-text {
+    color: #FF9AAA !important;
+}
+.status-pending {
+    color: #B8CBE0 !important;
+}
+.lexical-success-message,
+.syntax-result-panel,
+.syntax-validation-panel,
+.syntax-no-errors {
+    border-color: rgba(121, 223, 167, 0.30) !important;
+}
+.syntax-result-panel,
+.syntax-validation-panel,
+.syntax-no-errors {
+    background: rgba(25, 75, 66, 0.22) !important;
+}
+.syntax-result-panel.is-error,
+.syntax-validation-panel.is-error {
+    background: rgba(100, 35, 55, 0.24) !important;
+    border-color: rgba(255, 154, 170, 0.34) !important;
+}
+
+/* Footer and scrollbars */
+.sidebar-footer {
+    background: #192C4A !important;
+    color: #B8CBE0 !important;
+    border-top-color: rgba(120, 165, 215, 0.28) !important;
+}
+* {
+    scrollbar-color: #49678B rgba(255, 255, 255, 0.035) !important;
+}
+*::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.035) !important;
+}
+
+/* Responsive geometry is intentionally left to the original stylesheet. */
+
+
+/* ==========================================================
+   COMPILEX - UNIFIED PHASE LOOK (ALL PHASES MATCH PHASE 1)
+   Removes every remaining purple / indigo accent and gives
+   Phases 2-6 the same section icons, boxes, tables and text
+   styling that Phase 1 (Lexical Analysis) uses.
+   ========================================================== */
+
+:root {
+    --cx-ice: #A9D2F5;
+    --cx-text: #D4E4F4;
+    --cx-soft: #B8CBE0;
+    --cx-line: rgba(120, 165, 215, 0.34);
+    --cx-line-soft: rgba(120, 165, 215, 0.22);
+    --cx-surface: rgba(11, 20, 40, 0.88);
+    --cx-cell: rgba(25, 44, 74, 0.78);
+    --cx-head: #304D70;
+    --cx-hover: rgba(77, 131, 197, 0.18);
+    --cx-icon-bg: linear-gradient(145deg, #4D83C5, #263F63);
+}
+
+/* ---------- Full-width analysis view shell (Phases 2 & 3) ---------- */
+.analysis-toolbar {
+    background: linear-gradient(105deg, #263F63, #1B3455) !important;
+    border: 1px solid rgba(120, 165, 215, 0.42) !important;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22) !important;
+}
+.analysis-toolbar-icon {
+    background: rgba(77, 131, 197, 0.22) !important;
+    color: var(--cx-ice) !important;
+}
+.analysis-toolbar-heading strong { color: #E1EDFA !important; }
+.analysis-toolbar-heading small  { color: var(--cx-soft) !important; }
+#backToEditorBtn {
+    background: #263F63 !important;
+    border-color: rgba(120, 165, 215, 0.45) !important;
+    color: #E1EDFA !important;
+}
+#backToEditorBtn:hover {
+    background: #34577F !important;
+    border-color: var(--cx-ice) !important;
+}
+.analysis-panel-slot > .phase,
+.workspace.analysis-mode .analysis-panel-slot > .phase {
+    background: linear-gradient(145deg, rgba(25, 44, 74, 0.98), rgba(16, 29, 53, 0.99)) !important;
+    border: 1px solid rgba(120, 165, 215, 0.42) !important;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.22) !important;
+}
+.analysis-panel-slot > .phase > summary {
+    background: linear-gradient(105deg, #263F63, #1B3455) !important;
+    border-bottom: 1px solid rgba(120, 165, 215, 0.30) !important;
+}
+
+/* Phase heading size: same in every view */
+body.analysis-mode .phase-heading strong,
+.workspace.analysis-mode .phase-heading strong {
+    font-size: 14px !important;
+}
+body.analysis-mode .phase-number {
+    width: 31px !important;
+    height: 31px !important;
+    min-width: 31px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+}
+
+/* ---------- Section icons: same blue icon as Phase 1 ---------- */
+.lexical-section-icon,
+#syntaxResult .syntax-section-icon,
+body.analysis-mode #syntaxResult .syntax-section-icon,
+.workspace.analysis-mode #syntaxResult .syntax-section-icon,
+#astResult .ast-section-icon,
+.px-ico {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 21px !important;
+    height: 21px !important;
+    flex: 0 0 21px !important;
+    border: 0 !important;
+    border-radius: 5px !important;
+    background: var(--cx-icon-bg) !important;
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    box-shadow: none !important;
+}
+
+/* ---------- Section headings: same as Phase 1 ---------- */
+#syntaxResult .syntax-section-title,
+body.analysis-mode #syntaxResult .syntax-section-title,
+.workspace.analysis-mode #syntaxResult .syntax-section-title,
+#astResult .ast-section-title,
+body.analysis-mode #astResult .ast-section-title,
+.workspace.analysis-mode #astResult .ast-section-title,
+#astResult .ast-table-heading,
+.px-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 0 6px !important;
+    padding: 4px 5px 2px !important;
+    color: var(--cx-ice) !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+}
+#astResult .ast-table-heading { display: inline-flex !important; padding: 0 !important; margin: 0 !important; }
+.px-title { margin-bottom: 6px !important; }
+
+/* ---------- Phase 2: Syntax Analysis ---------- */
+body.analysis-mode #syntaxResult .syntax-section,
+.workspace.analysis-mode #syntaxResult .syntax-section {
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+body.analysis-mode #syntaxResult .syntax-report,
+#syntaxResult .syntax-report { gap: 9px !important; font-family: "Segoe UI", Arial, sans-serif; }
+
+#syntaxResult .syntax-summary-grid,
+body.analysis-mode #syntaxResult .syntax-summary-grid,
+.workspace.analysis-mode #syntaxResult .syntax-summary-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    padding: 8px 9px !important;
+    border: 1px solid var(--cx-line) !important;
+    border-radius: 7px !important;
+    background: var(--cx-surface) !important;
+    overflow: visible !important;
+}
+#syntaxResult .syntax-summary-card,
+body.analysis-mode #syntaxResult .syntax-summary-card,
+.workspace.analysis-mode #syntaxResult .syntax-summary-card {
+    display: grid !important;
+    grid-template-columns: minmax(110px, 34%) 1fr !important;
+    gap: 8px !important;
+    align-items: center !important;
+    min-height: 23px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+#syntaxResult .syntax-summary-label,
+body.analysis-mode #syntaxResult .syntax-summary-label,
+.workspace.analysis-mode #syntaxResult .syntax-summary-label {
+    width: auto !important;
+    flex: none !important;
+    color: var(--cx-text) !important;
+    font-size: 11px !important;
+}
+#syntaxResult .syntax-summary-label::after,
+body.analysis-mode #syntaxResult .syntax-summary-label::after {
+    content: ":" !important;
+    float: right;
+    margin: 0 5px 0 0 !important;
+    color: var(--cx-soft) !important;
+}
+#syntaxResult .syntax-summary-card strong,
+body.analysis-mode #syntaxResult .syntax-summary-card strong,
+.workspace.analysis-mode #syntaxResult .syntax-summary-card strong {
+    color: var(--cx-ice) !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+}
+#syntaxResult .syntax-summary-card strong.syntax-good-text { color: #79DFA7 !important; }
+#syntaxResult .syntax-summary-card strong.syntax-bad-text  { color: #FF9AAA !important; }
+
+#syntaxResult .syntax-table-wrap,
+#syntaxResult .syntax-trace-table-wrap,
+#syntaxResult .syntax-trace-empty {
+    border: 1px solid var(--cx-line) !important;
+    border-radius: 5px !important;
+    background: var(--cx-surface) !important;
+    color: var(--cx-text) !important;
+}
+body.analysis-mode #syntaxResult .syntax-trace-table,
+.workspace.analysis-mode #syntaxResult .syntax-trace-table,
+#syntaxResult .syntax-trace-table,
+#syntaxResult .syntax-table {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 10px !important;
+}
+body.analysis-mode #syntaxResult .syntax-trace-table th,
+body.analysis-mode #syntaxResult .syntax-trace-table td,
+.workspace.analysis-mode #syntaxResult .syntax-trace-table th,
+.workspace.analysis-mode #syntaxResult .syntax-trace-table td {
+    font-size: 10px !important;
+}
+#syntaxResult .syntax-trace-table td:first-child { color: var(--cx-ice) !important; }
+#syntaxResult .syntax-trace-table tbody tr:hover td { background: var(--cx-hover) !important; }
+#syntaxResult .syntax-trace-action {
+    border: 1px solid rgba(120, 165, 215, 0.35) !important;
+    background: rgba(77, 131, 197, 0.18) !important;
+    color: var(--cx-ice) !important;
+}
+#syntaxResult .syntax-trace-token { color: var(--cx-ice) !important; }
+.phase-content #syntaxResult .syntax-trace-status.ok       { color: #79DFA7 !important; }
+.phase-content #syntaxResult .syntax-trace-status.error    { color: #FF9AAA !important; }
+.phase-content #syntaxResult .syntax-trace-status.recovery { color: #FFC66D !important; }
+.phase-content #syntaxResult .syntax-trace-status.checked  { color: var(--cx-ice) !important; }
+#syntaxResult .syntax-count {
+    background: rgba(77, 131, 197, 0.22) !important;
+    color: var(--cx-ice) !important;
+}
+#syntaxResult .syntax-trace-description { color: var(--cx-soft) !important; }
+body.analysis-mode #syntaxResult .syntax-validation-panel strong,
+body.analysis-mode #syntaxResult .syntax-no-errors strong { font-size: 11px !important; }
+body.analysis-mode #syntaxResult .syntax-validation-panel p,
+body.analysis-mode #syntaxResult .syntax-no-errors p { font-size: 10px !important; color: var(--cx-text) !important; }
+body.analysis-mode #syntaxResult .syntax-validation-icon {
+    width: 23px !important; height: 23px !important; flex-basis: 23px !important; font-size: 14px !important;
+}
+body.analysis-mode #syntaxResult .syntax-validation-panel { min-height: 0 !important; padding: 9px 10px !important; gap: 10px !important; }
+
+/* ---------- Phase 3: AST ---------- */
+#astResult .ast-total-count { color: var(--cx-ice) !important; }
+#astResult .ast-total-count strong { color: #E1EDFA !important; }
+
+#astResult .ast-node-table-wrap,
+#astResult .ast-details-table-wrap,
+#astResult .ast-tree-container,
+.px-scroll {
+    border: 1px solid var(--cx-line) !important;
+    border-radius: 5px !important;
+    background: var(--cx-surface) !important;
+}
+#astResult .ast-node-table,
+#astResult .ast-details-table,
+.px-table {
+    font-size: 10px !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+}
+#astResult .ast-node-table th:first-child,
+#astResult .ast-node-table td:first-child,
+#astResult .ast-details-table th { color: var(--cx-ice) !important; }
+#astResult .ast-node-table tbody tr:hover td { background: var(--cx-hover) !important; }
+#astResult .ast-node-table tbody tr.selected td {
+    background: rgba(77, 131, 197, 0.34) !important;
+    border-top: 1px solid rgba(169, 210, 245, 0.55) !important;
+    border-bottom: 1px solid rgba(169, 210, 245, 0.55) !important;
+    color: #FFFFFF !important;
+}
+#astResult .ast-node-table tbody tr:focus-visible td { outline-color: var(--cx-ice) !important; }
+
+#astResult .ast-properties-grid,
+#astResult .ast-statistics-disclosure {
+    border: 1px solid var(--cx-line) !important;
+    border-radius: 7px !important;
+    background: var(--cx-surface) !important;
+}
+#astResult .ast-property,
+#astResult .ast-statistics-disclosure .ast-stat-card,
+#astResult .ast-stat-card {
+    border: 1px solid var(--cx-line-soft) !important;
+    background: rgba(25, 44, 74, 0.55) !important;
+}
+#astResult .ast-property span,
+#astResult .ast-stat-card span,
+#astResult .ast-statistics-disclosure .ast-stat-card span { color: var(--cx-soft) !important; }
+#astResult .ast-property strong { color: #E1EDFA !important; }
+#astResult .ast-stat-card strong,
+#astResult .ast-statistics-disclosure .ast-stat-card strong { color: var(--cx-ice) !important; }
+#astResult .ast-statistics-disclosure > summary { color: var(--cx-ice) !important; }
+#astResult .ast-statistics-disclosure > summary:hover { background: var(--cx-hover) !important; }
+#astResult .ast-statistics-disclosure[open] > summary { border-bottom-color: var(--cx-line-soft) !important; }
+#astResult .ast-description { color: var(--cx-soft) !important; }
+
+/* Tree view nodes (if used) */
+#astResult .ast-tree-node.ast-program-node,
+#astResult .ast-tree-node.ast-expression-node {
+    border-color: var(--cx-ice) !important;
+    background: linear-gradient(145deg, #4D83C5, #263F63) !important;
+    box-shadow: 0 0 7px rgba(77, 131, 197, 0.35) !important;
+}
+#astResult .ast-tree-node .ast-node-dot {
+    background: rgba(169, 210, 245, 0.18) !important;
+    color: var(--cx-ice) !important;
+    box-shadow: none !important;
+}
+#astResult .ast-tree-node .ast-node-type { color: var(--cx-soft) !important; }
+#astResult details.ast-tree-branch > summary.ast-tree-summary { color: var(--cx-ice) !important; }
+#astResult details.ast-tree-branch > summary.ast-tree-summary::marker { color: var(--cx-ice) !important; }
+#astResult .ast-tree ul { border-left-color: rgba(120, 165, 215, 0.40) !important; }
+
+/* ---------- Phases 4, 5, 6 (px-*) ---------- */
+.px-report { gap: 9px !important; font-size: 11px !important; color: var(--cx-text) !important; }
+.px-box {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+.px-table th {
+    background: var(--cx-head) !important;
+    color: #E1EDFA !important;
+    border-bottom: 1px solid rgba(120, 165, 215, 0.30) !important;
+}
+.px-table td {
+    background: var(--cx-cell) !important;
+    color: var(--cx-text) !important;
+    border-bottom: 1px solid var(--cx-line-soft) !important;
+}
+.phase-content .px-pass { color: #79DFA7 !important; }
+.phase-content .px-fail { color: #FF9AAA !important; }
+.px-check { background: #79DFA7 !important; color: #0B2B1E !important; }
+.px-x     { background: #FF9AAA !important; color: #3A0F1C !important; }
+.px-good {
+    background: rgba(25, 75, 66, 0.22) !important;
+    color: #79DFA7 !important;
+    border: 1px solid rgba(121, 223, 167, 0.30) !important;
+}
+.px-badbar {
+    background: rgba(100, 35, 55, 0.24) !important;
+    color: #FF9AAA !important;
+    border: 1px solid rgba(255, 154, 170, 0.34) !important;
+}
+.px-errors { color: #FFC2CC !important; }
+.px-code {
+    background: #0B1428 !important;
+    border: 1px solid var(--cx-line) !important;
+    border-radius: 5px !important;
+    color: var(--cx-text) !important;
+}
+.px-ln   { color: #91A9C4 !important; }
+.px-n    { color: var(--cx-ice) !important; }
+.px-expr { color: var(--cx-soft) !important; }
+.phase-content .px-expr b { color: #E1EDFA !important; }
+.px-info {
+    background: rgba(77, 131, 197, 0.16) !important;
+    border: 1px solid rgba(120, 165, 215, 0.40) !important;
+    color: var(--cx-text) !important;
+}
+.px-i { background: #4D83C5 !important; color: #FFFFFF !important; }
+
+/* Phase 5 combined card (was purple-bordered) */
+.phase:has(#semanticResult) > .phase-content {
+    border: 1px solid var(--cx-line-soft) !important;
+    background: var(--cx-surface) !important;
+}
+#semanticResult.phase-result {
+    border-bottom: 1px solid var(--cx-line-soft) !important;
+}
+
+/* ---------- Phase 1 leftovers that were still purple ---------- */
+.lexical-keyword     { border-left-color: #4D83C5 !important; }
+.lexical-dot-keyword     { background: #18BDF2; color: #18BDF2; }
+.lexical-dot-literal     { background: #5B9BE8 !important; color: #5B9BE8 !important; }
+.lexical-dot-punctuation { background: var(--cx-ice) !important; color: var(--cx-ice) !important; }
+.lexical-summary > div span::after { color: var(--cx-soft) !important; }
+.lexical-summary { border-color: var(--cx-line) !important; }
+.lexical-table-wrap { border-color: var(--cx-line) !important; background: var(--cx-surface) !important; }
+
+/* ---------- Shared interactions ---------- */
+.phase-content ::selection { background: rgba(77, 131, 197, 0.45); }
+/* END COMPILEX UNIFIED PHASE LOOK */
+
+
+/* ==========================================================
+   FIX - SUB-HEADING ICON PLACEMENT IN PHASES 4, 5 AND 6
+   ========================================================== */
+.px-title {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    margin: 0 0 7px !important;
+    text-align: left !important;
+    line-height: 1.3 !important;
+}
+.px-title > .px-ico,
+.px-title .px-ico {
+    order: -1 !important;
+    position: static !important;
+    float: none !important;
+    flex: 0 0 21px !important;
+    margin: 0 !important;
+    align-self: center !important;
+    line-height: 1 !important;
+    transform: none !important;
+}
+.px-title > :not(.px-ico) {
+    order: 0;
+    min-width: 0;
+    margin: 0;
+}
+/* END FIX */
+
+
+/* ==========================================================
+   COMPILEX - BUTTON ORDER + PHASE 4-6 SUB-HEADING ICON FIX
+   ========================================================== */
+
+/* Swap the two action buttons in the top bar (language selector stays first) */
+.top-actions > #language { order: 0; }
+.top-actions > button:nth-of-type(1) { order: 2; }
+.top-actions > button:nth-of-type(2) { order: 1; }
+
+/* Phases 4-6: keep the icon centred, in front of the heading text */
+.px-title {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+}
+.px-title > .px-ico {
+    order: -1 !important;
+    position: static !important;
+    align-self: center !important;
+    flex: 0 0 21px !important;
+    width: 21px !important;
+    height: 21px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    font-size: 12px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    transform: none !important;
+}
+/* END BUTTON ORDER + ICON FIX */
