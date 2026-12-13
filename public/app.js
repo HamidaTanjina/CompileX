@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 
 // ==========================================
 // COMPILEX - FRONTEND APPLICATION
@@ -884,14 +884,14 @@ function renderAST(ast) {
     }
 
     function displayValue(node) {
-        if (node.type === "Program") return "—";
+        if (node.type === "Program") return "-";
 
         if (node.type === "FunctionDeclaration") {
             return node.name || "unnamed";
         }
 
         if (node.type === "VariableDeclaration") {
-            return node.dataType || "—";
+            return node.dataType || "-";
         }
 
         if (node.type === "VariableDeclarator") {
@@ -899,7 +899,7 @@ function renderAST(ast) {
         }
 
         if (node.type === "BinaryExpression") {
-            return node.operator || "—";
+            return node.operator || "-";
         }
 
         if (node.type === "CallExpression") {
@@ -910,11 +910,11 @@ function renderAST(ast) {
         }
 
         if (node.type === "Identifier") {
-            return node.name || "—";
+            return node.name || "-";
         }
 
         if (node.type === "Literal") {
-            return node.value ?? "—";
+            return node.value ?? "-”";
         }
 
         if (node.type === "ReturnStatement") {
@@ -924,10 +924,10 @@ function renderAST(ast) {
                 return argument.value ?? argument.name ?? friendlyType(argument);
             }
 
-            return argument ?? "—";
+            return argument ?? "-";
         }
 
-        return node.name ?? node.value ?? node.operator ?? "—";
+        return node.name ?? node.value ?? node.operator ?? "-";
     }
 
     function describeNode(node) {
@@ -936,7 +936,7 @@ function renderAST(ast) {
         const type = friendlyType(node);
         const value = displayValue(node);
 
-        if (value === "—" || value === "" || value === null) {
+        if (value === "-" || value === "" || value === null) {
             return type;
         }
 
@@ -1042,8 +1042,8 @@ function renderAST(ast) {
                 : "None"
         ]);
 
-        properties.push(["Source Line", node.line ?? "—"]);
-        properties.push(["Source Column", node.column ?? "—"]);
+        properties.push(["Source Line", node.line ?? "-"]);
+        properties.push(["Source Column", node.column ?? "-"]);
 
         details.innerHTML = properties.map(([label, value]) => `
             <div class="ast-property">
@@ -1997,13 +1997,51 @@ function exprText(n) {
 }
 function exprType(n, t) {
     if (!n) return "unknown";
-    if (n.type === "Literal") return ({ INTEGER_LITERAL: "int", FLOAT_LITERAL: "float", STRING_LITERAL: "string", CHAR_LITERAL: "char" })[n.literalType] || "unknown";
-    if (n.type === "Identifier") return t[n.name] || "unknown";
-    if (n.type === "BinaryExpression") {
-        if (["==", "!=", "<", ">", "<=", ">=", "&&", "||"].includes(n.operator)) return "bool";
-        const l = exprType(n.left, t), r = exprType(n.right, t);
-        return (l === "double" || r === "double") ? "double" : (l === "float" || r === "float") ? "float" : l;
+
+    if (n.type === "Literal") {
+        return ({
+            INTEGER_LITERAL: "int",
+            FLOAT_LITERAL: "float",
+            STRING_LITERAL: "string",
+            CHAR_LITERAL: "char",
+            BOOLEAN_LITERAL: "bool"
+        })[n.literalType] || "unknown";
     }
+
+    if (n.type === "Identifier") {
+        const cppTypes = {
+            cout: "ostream",
+            cerr: "ostream",
+            clog: "ostream",
+            cin: "istream",
+            endl: "stream_manipulator",
+            flush: "stream_manipulator"
+        };
+
+        return cppTypes[n.name] || t[n.name] || "unknown";
+    }
+
+    if (n.type === "BinaryExpression") {
+        const l = exprType(n.left, t);
+        const r = exprType(n.right, t);
+
+        if (["<<", ">>"].includes(n.operator)) {
+            if (l === "ostream") return "ostream";
+            if (l === "istream") return "istream";
+            return l;
+        }
+
+        if (["==", "!=", "<", ">", "<=", ">=", "&&", "||"].includes(n.operator)) {
+            return "bool";
+        }
+
+        return (l === "double" || r === "double")
+            ? "double"
+            : (l === "float" || r === "float")
+                ? "float"
+                : l;
+    }
+
     return "unknown";
 }
 function collect(ast) {
@@ -2309,6 +2347,8 @@ window.renderCodeGeneration = function (cg) {
 const origAll = window.renderAllPhases;
 window.renderAllPhases = function (result, language) { window.__compilexLast = result; return origAll.apply(this, arguments); };
 })();
+
+
 
 
 

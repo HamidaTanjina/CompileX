@@ -1,4 +1,4 @@
-
+﻿
 "use strict";
 
 // CompileX - Semantic Analyzer
@@ -197,7 +197,14 @@ function findClassMember(className, memberName, visited = new Set()) {
             if (item) {
                 return {
                     member,
-                    access: member.access || "private",
+                    declaration: item,
+                    access: member.access || (
+                        classNode.type === "StructDeclaration"
+                            ? "public"
+                            : language === "java"
+                                ? "package-private"
+                                : "private"
+                    ),
                     declaringClass: className
                 };
             }
@@ -210,7 +217,14 @@ function findClassMember(className, memberName, visited = new Set()) {
             if (member.name === memberName) {
                 return {
                     member,
-                    access: member.access || "private",
+                    declaration: null,
+                    access: member.access || (
+                        classNode.type === "StructDeclaration"
+                            ? "public"
+                            : language === "java"
+                                ? "package-private"
+                                : "private"
+                    ),
                     declaringClass: className
                 };
             }
@@ -258,7 +272,6 @@ function isDerivedFrom(className, parentName, visited = new Set()) {
     if (!classNode) {
         return false;
     }
-isDerivedFrom
     const parents = [
         ...(classNode.superClasses || []),
         ...(classNode.superClass ? [classNode.superClass] : [])
@@ -502,7 +515,38 @@ function validateConstructorCall(
         return accessContext.currentClass || "unknown";
     }
 
-    if (builtins.has(node.name) || (language === "cpp" && node.name === "flush")) {
+    if (language === "cpp") {
+        const cppBuiltinTypes = {
+            cout: "ostream",
+            cerr: "ostream",
+            clog: "ostream",
+            cin: "istream",
+            endl: "stream_manipulator",
+            flush: "stream_manipulator",
+            string: "string"
+        };
+
+        if (cppBuiltinTypes[node.name]) {
+            return cppBuiltinTypes[node.name];
+        }
+    }
+
+    if (language === "cpp") {
+        const cppBuiltinTypes = {
+            cout: "ostream",
+            cerr: "ostream",
+            clog: "ostream",
+            cin: "istream",
+            endl: "stream_manipulator",
+            flush: "stream_manipulator",
+            string: "string"
+        };
+
+        if (cppBuiltinTypes[node.name]) {
+            return cppBuiltinTypes[node.name];
+        }
+    }
+    if (builtins.has(node.name)) {
         return "unknown";
     }
 
@@ -815,6 +859,8 @@ case "MemberExpression": {
         return "unknown";
     }
 
+    let memberResultType = "unknown";
+
     if (classTable.has(className)) {
         const found = findClassMember(
             className,
@@ -831,6 +877,13 @@ case "MemberExpression": {
                 }
             );
         } else {
+            memberResultType =
+                found.member.type === "VariableDeclaration"
+                    ? found.member.dataType
+                    : found.member.type === "FunctionDeclaration"
+                        ? found.member.returnType || "void"
+                        : "unknown";
+
             const currentClass = accessContext.currentClass;
 
             const effectiveAccess = getEffectiveMemberAccess(
@@ -867,7 +920,7 @@ case "MemberExpression": {
         }
     }
 
-    return "unknown";
+    return memberResultType;
 }
          case "IndexExpression": {
                 const indexType = inferType(node.index, scope, currentFunction);
@@ -1100,7 +1153,7 @@ case "CallExpression": {
         );
 
         if (
-        node.operator === "." &&
+        node.callee.operator === "." &&
         objectType !== "unknown" &&
         /\*\s*$/.test(normalizeType(objectType))
     ) {
@@ -1108,8 +1161,8 @@ case "CallExpression": {
             "InvalidObjectMemberAccess",
             `Operator '.' requires a non-pointer object, but got '${objectType}'.`,
             {
-                line: node.propertyLine ?? node.line,
-                column: node.propertyColumn ?? node.column
+                line: node.callee.propertyLine ?? node.line,
+                column: node.callee.propertyColumn ?? node.column
             }
         );
 
@@ -1117,7 +1170,7 @@ case "CallExpression": {
     }
 
     if (
-        node.operator === "->" &&
+        node.callee.operator === "->" &&
         objectType !== "unknown" &&
         !/\*\s*$/.test(normalizeType(objectType))
     ) {
@@ -1125,8 +1178,8 @@ case "CallExpression": {
             "InvalidPointerMemberAccess",
             `Operator '->' requires a pointer, but got '${objectType}'.`,
             {
-                line: node.propertyLine ?? node.line,
-                column: node.propertyColumn ?? node.column
+                line: node.callee.propertyLine ?? node.line,
+                column: node.callee.propertyColumn ?? node.column
             }
         );
 
@@ -1138,7 +1191,7 @@ case "CallExpression": {
         .trim();
 
     if (
-        node.operator === "->" &&
+        node.callee.operator === "->" &&
         objectType !== "unknown" &&
         !classTable.has(className)
     ) {
@@ -1146,8 +1199,8 @@ case "CallExpression": {
             "InvalidPointerMemberAccess",
             `Operator '->' requires a pointer to a class or struct, but got '${objectType}'.`,
             {
-                line: node.propertyLine ?? node.line,
-                column: node.propertyColumn ?? node.column
+                line: node.callee.propertyLine ?? node.line,
+                column: node.callee.propertyColumn ?? node.column
             }
         );
 
@@ -1536,4 +1589,5 @@ function visitFunction(node, parentScope, className = null) {
 }
 
 module.exports = { analyzeSemantics };
+
 

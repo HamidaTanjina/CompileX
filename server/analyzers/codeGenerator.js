@@ -1,4 +1,4 @@
-function generateTargetCode(optimization) {
+﻿function generateTargetCode(optimization) {
     if (!optimization || optimization.success !== true) {
         return {
             success: false,
@@ -15,6 +15,7 @@ function generateTargetCode(optimization) {
     const output = [];
     const unsupported = [];
     const streamTemporaries = new Set();
+    const stringTemporaries = new Set();
 
     function emit(text) {
         output.push(text);
@@ -162,12 +163,16 @@ function generateTargetCode(optimization) {
         // Function calls
         const call = value.match(/^call\s+([A-Za-z_][A-Za-z0-9_.]*)\s*,\s*(\d+)$/);
 
-        if (call) {
-            emit("CALL " + call[1] + ", " + call[2]);
-            emit("STORE " + target + ", RET");
-            return true;
-        }
+      if (call) {
+    emit("CALL " + call[1] + ", " + call[2]);
 
+    // Void functions do not produce a return value.
+    if (call[1] !== "System.out.println") {
+        emit("STORE " + target + ", RET");
+    }
+
+    return true;
+}
         // Binary operations
         const binary = value.match(
             /^(.+?)\s*(==|!=|<=|>=|&&|\|\||<<|>>|[+\-*\/%<>])\s*(.+)$/
@@ -178,28 +183,29 @@ function generateTargetCode(optimization) {
             const operator = binary[2];
             const right = binary[3].trim();
 
-            // String concatenation, for example:
-            // "Sum = " + 30
-            if (
-                operator === "+" &&
-                /^"(?:\\.|[^"\\])*"$/.test(left)
-            ) {
-                try {
-                    const parsedString = JSON.parse(left);
+          // String concatenation with literals or known string variables.
+if (
+    operator === "+" &&
+    (
+        /^"(?:\\.|[^"\\])*"$/.test(left) ||
+        stringTemporaries.has(left)
+    )
+) {
+    if (!operand(left, "R0")) {
+        return false;
+    }
 
-                    emit("LOADS R0, " + JSON.stringify(parsedString));
+    if (!operand(right, "R1")) {
+        return false;
+    }
 
-                    if (!operand(right, "R1")) {
-                        return false;
-                    }
+    emit("CONCAT R2, R0, R1");
 
-                    emit("CONCAT R2, R0, R1");
+    stringTemporaries.add(target);
 
-                    return store(target, "R2");
-                } catch (error) {
-                    return false;
-                }
-            }
+    return store(target, "R2");
+}
+              
 
             const operations = {
                 "+": "ADD",
@@ -247,11 +253,15 @@ function generateTargetCode(optimization) {
             return store(target, "R1");
         }
 
-        // Simple assignment
-        if (operand(value, "R0")) {
-            return store(target, "R0");
-        }
+       if (operand(value, "R0")) {
+    if (/^"(?:\\.|[^"\\])*"$/.test(value)) {
+        stringTemporaries.add(target);
+    } else {
+        stringTemporaries.delete(target);
+    }
 
+    return store(target, "R0");
+}
         return false;
     }
 
@@ -264,20 +274,25 @@ function generateTargetCode(optimization) {
             // Function start
             let match = line.match(/^FUNCTION\s+([A-Za-z_][A-Za-z0-9_]*):$/);
 
-            if (match) {
-                streamTemporaries.clear();
-                emit("FUNC " + match[1]);
-                continue;
-            }
+         if (match) {
+    streamTemporaries.clear();
+    stringTemporaries.clear();
+
+    emit("FUNC " + match[1]);
+    continue;
+}
 
             // Function end
             match = line.match(/^END FUNCTION\s+([A-Za-z_][A-Za-z0-9_]*)$/);
 
-            if (match) {
-                emit("ENDFUNC " + match[1]);
-                streamTemporaries.clear();
-                continue;
-            }
+           if (match) {
+    emit("ENDFUNC " + match[1]);
+
+    streamTemporaries.clear();
+    stringTemporaries.clear();
+
+    continue;
+}
 
             // Parameter information
             if (line.startsWith("#")) {
@@ -346,16 +361,19 @@ function generateTargetCode(optimization) {
                 emit("RET");
                 continue;
             }
+// Assignment, arithmetic, unary operation, or call
+const checkpoint = output.length;
 
-            // Assignment, arithmetic, unary operation, or call
-            if (translateAssignment(line)) {
-                continue;
-            }
+if (translateAssignment(line)) {
+    continue;
+}
 
-            // Unsupported instruction
-            unsupported.push(originalLine);
+// Remove partially generated instructions if translation fails.
+output.length = checkpoint;
+
+// Unsupported instruction
+unsupported.push(originalLine);
         }
-
         return {
             success: unsupported.length === 0,
             target: "CompileX Educational Register Machine",
@@ -373,16 +391,14 @@ function generateTargetCode(optimization) {
         return {
             success: false,
             target: "CompileX Educational Register Machine",
-            instructions: output,
-            code: output.join("\n"),
-            totalInstructions: output.length,
-            unsupportedInstructions: unsupported,
+            instructions: [],
+            code: "",
+            totalInstructions: 0,
+            unsupportedInstructions: [],
+            totalUnsupported: 0,
             message: "Code generation failed: " + error.message
         };
     }
 }
 
 module.exports = { generateTargetCode };
-
-
-
